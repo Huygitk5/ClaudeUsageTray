@@ -29,7 +29,7 @@ for %%N in (meo husky panda lion penguin) do if exist "assets\mascots\%%N.png" c
 echo Dang build ClaudeUsageTray.exe ...
 "%CSC%" /nologo /codepage:65001 /target:winexe /optimize+ /out:ClaudeUsageTray.exe ^
   /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Web.Extensions.dll /r:System.Security.dll ^
-  %RES% src\ClaudeUsageTray.cs
+  %RES% /recurse:src\*.cs
 if errorlevel 1 (
   echo.
   echo Build LOI. Chup man hinh loi o tren gui lai cho Claude nhe.

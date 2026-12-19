@@ -2,7 +2,7 @@
 
 Hiện % giới hạn **phiên 5 giờ** và **tuần** của Claude ngay trên taskbar Windows: một thanh nhỏ cạnh khay hệ thống, có linh vật chuyển động, đổi màu theo mốc và trang trí theo mùa.
 
-- Một file mã nguồn C# 5, build bằng `csc.exe` có sẵn trong .NET Framework 4.x của Windows. Không cần cài Visual Studio hay .NET SDK.
+- Viết bằng C# 5 (WinForms + GDI+), build bằng `csc.exe` có sẵn trong .NET Framework 4.x của Windows. Không cần cài Visual Studio hay .NET SDK.
 - Đọc số liệu từ đăng nhập Claude Code có sẵn trên máy, hoặc từ `sessionKey` của claude.ai.
 - Dữ liệu chỉ lưu trên máy bạn, tại `%APPDATA%\ClaudeUsageTray`.
 
@@ -12,7 +12,7 @@ Hiện % giới hạn **phiên 5 giờ** và **tuần** của Claude ngay trên 
 ## Cài đặt
 
 1. Tải hoặc clone repo vào một chỗ cố định, ví dụ `C:\Tools\ClaudeUsageTray`. Đừng để trong Downloads rồi xóa, vì Windows khởi động app từ đường dẫn này.
-2. Nhấp đúp `build.cmd`. Script tạo `ClaudeUsageTray.exe` từ `src\ClaudeUsageTray.cs`, nhúng ảnh linh vật vào file `.exe`, rồi chạy luôn.
+2. Nhấp đúp `build.cmd`. Script biên dịch mọi file `.cs` trong `src\` thành `ClaudeUsageTray.exe`, nhúng ảnh linh vật vào file `.exe`, rồi chạy luôn.
 3. Lần chạy đầu, app tự bật **Khởi động cùng Windows**. Tắt được ở Cài đặt → Hệ thống.
 
 Nếu không muốn tự build, lấy file `.zip` ở mục **Releases** (do GitHub Actions build sẵn), giải nén rồi chạy `ClaudeUsageTray.exe`.
@@ -124,28 +124,52 @@ App thử lần lượt theo thứ tự sau.
 - **Thứ tự ô:** vui, hơi lo, lo lắng, kiệt sức, ôm tim, ngủ, nháy mắt, gõ phím, vẫy đuôi.
 - **Thử ảnh mới không cần build:** để ảnh ở `assets\mascots\` cạnh file `.exe` rồi mở lại app. Ảnh đặt cạnh `.exe` được ưu tiên hơn ảnh đã nhúng.
 - Thiếu ảnh thì app tự dùng mèo vẽ bằng code.
-- Vị trí phụ kiện trang trí trên đầu từng con, ở từng tư thế, nằm trong bảng `anchors` của lớp `Decor` trong mã nguồn.
+- Vị trí phụ kiện trang trí trên đầu từng con, ở từng tư thế, nằm trong bảng `anchors` ở `src\Decor\Decor.Draw.cs`.
 
 ## Cấu trúc thư mục
 
 ```
 ├─ src/
-│  └─ ClaudeUsageTray.cs        toàn bộ mã nguồn (C# 5, WinForms + GDI+)
-├─ assets/
-│  └─ mascots/                  5 dải ảnh linh vật, nhúng vào .exe khi build
-├─ .github/workflows/build.yml  build trên GitHub Actions, đăng bản phát hành khi gắn tag
-├─ build.cmd                    build (và chạy) trên máy; `build.cmd /ci` chỉ build
+│  ├─ Program.cs                 điểm khởi động (chạy một bản duy nhất)
+│  ├─ AssemblyInfo.cs            tên và số phiên bản
+│  ├─ Config.cs                  cài đặt, lưu ở %APPDATA%\ClaudeUsageTray\config.json
+│  ├─ App/
+│  │  ├─ TrayApp.cs              khung ứng dụng, bộ nhớ đệm, khởi động cùng Windows
+│  │  ├─ TrayApp.Fetch.cs        lịch lấy số liệu, giãn cách khi bị 429, thông báo
+│  │  ├─ TrayApp.Display.cs      cập nhật thanh, bảng và icon khay
+│  │  └─ TrayApp.Settings.cs     các thao tác mà bảng cài đặt gọi tới
+│  ├─ Data/
+│  │  ├─ UsageClient.cs          gọi API (Claude Code / claude.ai), làm mới token
+│  │  ├─ UsageModels.cs          kiểu dữ liệu: số liệu, lỗi HTTP, bộ nhớ đệm
+│  │  └─ ActivityWatcher.cs      nhận biết Claude Code đang chạy
+│  ├─ UI/
+│  │  ├─ PillWindow*.cs          thanh trên taskbar (khung, vẽ, hiệu ứng, linh vật)
+│  │  ├─ UsagePopup*.cs          bảng thông tin và bảng cài đặt
+│  │  ├─ ISettingsHost.cs        giao tiếp giữa bảng cài đặt và ứng dụng
+│  │  ├─ Layered.cs              cửa sổ trong suốt, font, vòng tiến độ
+│  │  └─ Palette.cs              màu theo mốc, chế độ sáng/tối
+│  ├─ Mascot/
+│  │  ├─ MascotSprites.cs        đọc và cắt dải ảnh linh vật
+│  │  └─ Mascot.cs               mèo vẽ bằng code (dùng khi thiếu ảnh)
+│  └─ Decor/
+│     ├─ Decor.cs                chủ đề theo mùa/ngày lễ, âm lịch, hình vẽ
+│     └─ Decor.Draw.cs           vẽ hạt rơi, góc bảng, phụ kiện trên linh vật
+├─ assets/mascots/               5 dải ảnh linh vật, nhúng vào .exe khi build
+├─ .github/workflows/build.yml   build trên GitHub Actions, đăng bản phát hành khi gắn tag
+├─ build.cmd                     build (và chạy) trên máy; `build.cmd /ci` chỉ build
 ├─ CHANGELOG.md
 └─ README.md
 ```
+
+Các lớp lớn (`PillWindow`, `UsagePopup`, `TrayApp`, `Decor`) được chia thành nhiều file bằng `partial class`. File thêm vào `src\` được build tự động, không cần sửa `build.cmd`.
 
 `ClaudeUsageTray.exe` được tạo ở thư mục gốc và không đưa lên git (xem `.gitignore`). Nó nằm ở gốc để đường dẫn **Khởi động cùng Windows** đã lưu không bị đổi.
 
 ## Phát triển
 
-- **Build:** chạy `build.cmd`. Mã nguồn phải giữ cú pháp C# 5 (không dùng `$"…"`, `?.`, `=>` cho thân hàm…) vì `csc.exe` của .NET Framework 4.x chỉ hiểu tới C# 5.
+- **Build:** chạy `build.cmd`. Mã nguồn phải giữ cú pháp C# 5 (không dùng `$"…"`, `?.`, `=>` cho thân hàm…) vì `csc.exe` của .NET Framework 4.x chỉ hiểu tới C# 5. Mỗi file cần khối `using` riêng (C# 5 không có `global using`).
 - **Kiểm tra tự động:** mỗi lần push hoặc mở pull request, GitHub Actions build trên `windows-latest` và để file `.zip` trong mục Artifacts của lần chạy.
-- **Phát hành:** sửa `AssemblyVersion` trong `src\ClaudeUsageTray.cs`, ghi vào `CHANGELOG.md`, rồi gắn tag:
+- **Phát hành:** sửa `AssemblyVersion` trong `src\AssemblyInfo.cs`, ghi vào `CHANGELOG.md`, rồi gắn tag:
 
   ```
   git tag v1.18.0

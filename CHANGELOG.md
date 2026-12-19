@@ -12,6 +12,8 @@
 - **Sắp lại thư mục:**
   - Mã nguồn chuyển vào `src/`, ảnh linh vật chuyển vào `assets/mascots/`. App vẫn đọc được thư mục `meo/` cũ.
   - Thêm build trên GitHub Actions và `build.cmd /ci`.
+- **Tách mã nguồn:** file `ClaudeUsageTray.cs` khoảng 5.300 dòng được chia thành 26 file theo chức năng trong `src/` (App, Data, UI, Mascot, Decor). Nội dung code không đổi.
+- **Gỡ code chết:** menu chuột phải cũ (`BuildMenu`, `MenuRenderer`, `RefreshChecks`) không còn được dùng nên đã xóa.
 
 ## 1.17.0
 
