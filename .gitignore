@@ -1,0 +1,18 @@
+# Bản build (tạo lại bằng build.cmd)
+*.exe
+*.pdb
+dist/
+*.zip
+
+# Dữ liệu cá nhân: app lưu ở %APPDATA%\ClaudeUsageTray, phòng khi lỡ chép vào đây
+config.json
+cache.json
+.credentials.json
+
+# Hệ điều hành và trình soạn thảo
+Thumbs.db
+desktop.ini
+.DS_Store
+.vs/
+.vscode/
+*.swp

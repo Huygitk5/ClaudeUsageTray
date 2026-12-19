@@ -1,0 +1,50 @@
+# Nhật ký thay đổi
+
+## 1.18.0
+
+- **Bảng cài đặt mới** thay cho menu chuột phải cũ.
+  - Mở ngay tại chỗ bảng thông tin, cùng nền, viền ngả màu theo mốc và trang trí theo mùa.
+  - 7 mục: Hiển thị, Linh vật, Trang trí, Hiệu ứng, Mốc màu, Dữ liệu, Hệ thống.
+  - Dùng công tắc bật/tắt, nút chọn giá trị, ô chọn linh vật có ảnh, thanh xem trước mốc màu.
+  - Thay đổi có hiệu lực ngay. Esc để quay lại bảng thông tin, mũi tên lên/xuống để đổi mục.
+- Chuột phải vào thanh hoặc icon khay giờ mở bảng cài đặt.
+- **Sửa:** phụ kiện trang trí (mũ len, mũ Noel…) bị lệch khỏi đầu khi Husky, Gấu trúc, Sư tử và Chim cánh cụt ngủ.
+- **Sắp lại thư mục:**
+  - Mã nguồn chuyển vào `src/`, ảnh linh vật chuyển vào `assets/mascots/`. App vẫn đọc được thư mục `meo/` cũ.
+  - Thêm build trên GitHub Actions và `build.cmd /ci`.
+
+## 1.17.0
+
+- Trang trí theo mùa (xuân, hạ, thu, đông) và ngày lễ (Tết, Trung thu, Giáng sinh, Năm mới, Valentine · 8/3 · 20/10, Halloween). Tết và Trung thu tính theo âm lịch.
+- Mỗi chủ đề có hạt rơi, phụ kiện đội trên linh vật, đồ cầm tay và đồ trang trí ở góc bảng.
+
+## 1.16.0
+
+- Chọn linh vật: Mèo, Husky, Gấu trúc, Sư tử, Chim cánh cụt.
+
+## 1.15.0
+
+- Linh vật chuyển động trong bảng thông tin. Bấm vào linh vật để nó phản ứng.
+
+## 1.9.0
+
+- Linh vật dùng bộ ảnh vẽ tay (9 tư thế theo mốc và hoạt động).
+
+## 1.8.0
+
+- Mèo vẽ bằng code nằm trước vòng 5 giờ.
+
+## 1.7.0
+
+- Hiệu ứng:
+  - chuyển động khi số liệu đổi;
+  - chấm báo Claude Code đang chạy;
+  - hiệu ứng khi giới hạn đặt lại.
+
+## 1.1.0
+
+- Tự làm mới token Claude Code khi hết hạn.
+
+## 1.0.0
+
+- Bản đầu tiên: hiện % phiên 5 giờ và tuần trên taskbar, đọc từ Claude Code hoặc `sessionKey` của claude.ai.
