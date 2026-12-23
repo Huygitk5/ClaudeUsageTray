@@ -124,7 +124,7 @@ namespace ClaudeUsageTray
                     using (var path = Layered.RoundRect(r, 12 * s)) DrawGlowBox(g, path, r, c, light, hov);
                     AddHit(r, id, () => ToggleCard(card));
                 }
-                DrawTempCard(g, r, gpu, gpu ? "GPU" : (tempIsCpu ? "CPU" : "Máy"), temp, hist, c, open, hov, fg, muted, fLabel, fBig, sf);
+                DrawTempCard(g, r, gpu, gpu ? "GPU" : (tempIsCpu ? "CPU" : L.T("Máy")), temp, hist, c, open, hov, fg, muted, fLabel, fBig, sf);
             }
         }
 
@@ -205,7 +205,7 @@ namespace ClaudeUsageTray
             {
                 if (hist.Count == 0)
                 {
-                    g.DrawString("Chưa đọc được nhiệt độ", f, mb, r.X + px, r.Y + 10 * s, sf);
+                    g.DrawString(L.T("Chưa đọc được nhiệt độ"), f, mb, r.X + px, r.Y + 10 * s, sf);
                     return;
                 }
                 double lo, hi;
@@ -216,12 +216,12 @@ namespace ClaudeUsageTray
                 using (var cb = new SolidBrush(c))
                     for (int i = 0; i < 2; i++)
                     {
-                        string name = i == 0 ? "Thấp nhất " : "Cao nhất ", val = Math.Round(i == 0 ? lo : hi) + "°C";
+                        string name = (i == 0 ? L.T("Thấp nhất") : L.T("Cao nhất")) + " ", val = Math.Round(i == 0 ? lo : hi) + "°C";
                         g.DrawString(name, f, mb, x, y, sf); x += g.MeasureString(name, f, 1000, sf).Width;
                         g.DrawString(val, f, cb, x, y, sf); x += g.MeasureString(val, f, 1000, sf).Width + 18 * s;
                     }
                 double secs = (hist[hist.Count - 1].T - hist[0].T).TotalSeconds;
-                string span = secs < 2 ? "vừa bắt đầu đo" : secs < 60 ? Math.Round(secs) + " giây qua" : Math.Round(secs / 60) + " phút qua";
+                string span = secs < 2 ? L.T("vừa bắt đầu đo") : secs < 60 ? L.F("{0} giây qua", Math.Round(secs)) : L.F("{0} phút qua", Math.Round(secs / 60));
                 g.DrawString(span, f, mb, r.Right - px - g.MeasureString(span, f, 1000, sf).Width, y, sf);
 
                 // trục: vạch tròn số, cách nhau 5, 10 hoặc 20 độ

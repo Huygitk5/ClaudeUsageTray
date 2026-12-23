@@ -26,6 +26,27 @@ namespace ClaudeUsageTray
         bool ISettingsHost.HasSessionKey { get { return !string.IsNullOrEmpty(cfg.SessionKeyProtected); } }
         void ISettingsHost.ToggleAutostart() { SetAutostart(!IsAutostart()); }
 
+        void ISettingsHost.SetLang(string lang)
+        {
+            if (cfg.Lang == lang) return;
+            cfg.Lang = lang;
+            cfg.Save();
+            L.Set(lang);
+            // các câu đã ghép sẵn bằng ngôn ngữ cũ: dựng lại, hoặc (lỗi lấy số liệu) thử lại để có câu mới
+            flashNote = null;
+            if (rateNote != null) rateNote = RateNote();
+            if (lastError != null)
+            {
+                if (DateTime.Now < rateUntil) lastError = RateError();
+                else
+                {
+                    var again = lastCallAt.AddSeconds(60);
+                    nextFetch = again > DateTime.Now ? again : DateTime.Now;
+                }
+            }
+            RenderAll();
+        }
+
         void ISettingsHost.ToggleShow(string which)
         {
             if (which == "pill") cfg.ShowPill = !cfg.ShowPill;

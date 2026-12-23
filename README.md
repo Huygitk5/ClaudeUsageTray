@@ -1,5 +1,7 @@
 # Claude Usage Tray
 
+**Tiếng Việt** · [English](README.en.md)
+
 Hiện % giới hạn **phiên 5 giờ** và **tuần** của Claude ngay trên taskbar Windows: một thanh nhỏ cạnh khay hệ thống, có linh vật chuyển động, đổi màu theo mốc và trang trí theo mùa.
 
 - Viết bằng C# 5 (WinForms + GDI+), build bằng `csc.exe` có sẵn trong .NET Framework 4.x của Windows. Không cần cài Visual Studio hay .NET SDK.
@@ -58,7 +60,7 @@ Bấm **Cài đặt** trong bảng thông tin, hoặc chuột phải vào thanh/
 | Hiệu ứng | Chuyển động khi số liệu đổi, chấm báo Claude Code đang chạy, hiệu ứng khi giới hạn đặt lại |
 | Mốc màu | 4 bộ mốc có sẵn, thanh xem trước kèm vị trí % hiện tại |
 | Dữ liệu | Tần suất cập nhật, nguồn dữ liệu, tự làm mới token, sessionKey |
-| Hệ thống | Khởi động cùng Windows, chi tiết và chẩn đoán, thoát app |
+| Hệ thống | Ngôn ngữ (theo Windows / Tiếng Việt / English), khởi động cùng Windows, chi tiết và chẩn đoán, thoát app |
 
 Phím tắt: Esc hoặc **‹ Cài đặt** để quay lại bảng thông tin; mũi tên lên/xuống để đổi mục.
 
@@ -139,6 +141,7 @@ App thử lần lượt theo thứ tự sau.
 │  ├─ Program.cs                 điểm khởi động (chạy một bản duy nhất)
 │  ├─ AssemblyInfo.cs            tên và số phiên bản
 │  ├─ Config.cs                  cài đặt, lưu ở %APPDATA%\ClaudeUsageTray\config.json
+│  ├─ Lang.cs                    chữ tiếng Anh và cách chọn ngôn ngữ
 │  ├─ App/
 │  │  ├─ TrayApp.cs              khung ứng dụng, bộ nhớ đệm, khởi động cùng Windows
 │  │  ├─ TrayApp.Fetch.cs        lịch lấy số liệu, giãn cách khi bị 429, thông báo
@@ -177,6 +180,7 @@ Các lớp lớn (`PillWindow`, `UsagePopup`, `TrayApp`, `Decor`) được chia 
 ## Phát triển
 
 - **Build:** chạy `build.cmd`. Mã nguồn phải giữ cú pháp C# 5 (không dùng `$"…"`, `?.`, `=>` cho thân hàm…) vì `csc.exe` của .NET Framework 4.x chỉ hiểu tới C# 5. Mỗi file cần khối `using` riêng (C# 5 không có `global using`).
+- **Thêm hoặc sửa chữ trên giao diện:** viết tiếng Việt trong `L.T("…")` (hoặc `L.F("… {0}", x)`), rồi thêm cặp Việt – Anh vào bảng trong `src\Lang.cs`.
 - **Kiểm tra tự động:** mỗi lần push hoặc mở pull request, GitHub Actions build trên `windows-latest` và để file `.zip` trong mục Artifacts của lần chạy.
 - **Phát hành:** sửa `AssemblyVersion` trong `src\AssemblyInfo.cs`, ghi vào `CHANGELOG.md`, rồi gắn tag:
 

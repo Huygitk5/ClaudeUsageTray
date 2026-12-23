@@ -61,11 +61,11 @@ namespace ClaudeUsageTray
                                 if (rerr == null) { refreshed = true; continue; }
                                 errors.Add(rerr);
                             }
-                            if (e.Status == 429) { rateLimited = true; retryAfter = Math.Max(retryAfter, e.RetryAfterSec); errors.Add("Claude Code: Anthropic tạm giới hạn tần suất (429)"); }
+                            if (e.Status == 429) { rateLimited = true; retryAfter = Math.Max(retryAfter, e.RetryAfterSec); errors.Add("Claude Code: " + L.T("Anthropic đang tạm giới hạn tần suất (429)")); }
                             else if (msg.Contains("user:profile") || msg.Contains("scope"))
-                                errors.Add("Token Claude Code thiếu quyền user:profile (thường do dùng 'claude setup-token'). Chạy claude → /logout → /login để đăng nhập lại");
+                                errors.Add(L.T("Token Claude Code thiếu quyền user:profile (thường do dùng 'claude setup-token'). Chạy claude → /logout → /login để đăng nhập lại"));
                             else if (e.Status == 401)
-                                errors.Add("Token Claude Code hết hạn/không hợp lệ (401: " + msg + "). Mở Claude Code để đăng nhập lại");
+                                errors.Add(L.F("Token Claude Code hết hạn/không hợp lệ (401: {0}). Mở Claude Code để đăng nhập lại", msg));
                             else
                                 errors.Add("Claude Code: HTTP " + e.Status + " — " + msg);
                         }
@@ -75,7 +75,7 @@ namespace ClaudeUsageTray
                 }
                 else if (source == "claudecode")
                 {
-                    errors.Add("Không thấy đăng nhập Claude Code (%USERPROFILE%\\.claude\\.credentials.json)");
+                    errors.Add(L.T("Không thấy đăng nhập Claude Code (%USERPROFILE%\\.claude\\.credentials.json)"));
                 }
             }
 
@@ -93,7 +93,7 @@ namespace ClaudeUsageTray
                         {
                             string orgsJson = Get("https://claude.ai/api/organizations", h, BrowserUA, jar);
                             org = PickOrg(orgsJson);
-                            if (org == null) throw new Exception("không tìm thấy tổ chức");
+                            if (org == null) throw new Exception(L.T("không tìm thấy tổ chức"));
                         }
                         string json = Get("https://claude.ai/api/organizations/" + org + "/usage", h, BrowserUA, jar);
                         var r = Parse(json);
@@ -105,9 +105,9 @@ namespace ClaudeUsageTray
                     {
                         if (e.Status == 429) { rateLimited = true; retryAfter = Math.Max(retryAfter, e.RetryAfterSec); }
                         if (e.Status == 401)
-                            errors.Add("sessionKey hết hạn — dán lại sessionKey mới");
+                            errors.Add(L.T("sessionKey hết hạn — dán lại sessionKey mới"));
                         else if (e.Status == 403)
-                            errors.Add("claude.ai từ chối (403: " + e.ApiMessage + ") — thử sessionKey mới");
+                            errors.Add(L.F("claude.ai từ chối (403: {0}) — thử sessionKey mới", e.ApiMessage));
                         else
                             errors.Add("claude.ai: HTTP " + e.Status + " — " + e.ApiMessage);
                     }
@@ -115,14 +115,14 @@ namespace ClaudeUsageTray
                 }
                 else if (source == "web")
                 {
-                    errors.Add("Chưa nhập sessionKey claude.ai");
+                    errors.Add(L.T("Chưa nhập sessionKey claude.ai"));
                 }
             }
 
             if (errors.Count == 0)
-                errors.Add("Chưa có nguồn dữ liệu: đăng nhập Claude Code hoặc nhập sessionKey claude.ai");
+                errors.Add(L.T("Chưa có nguồn dữ liệu: đăng nhập Claude Code hoặc nhập sessionKey claude.ai"));
             else if (source == "auto" && string.IsNullOrEmpty(sessionKey))
-                errors.Add("Có thể dùng cách khác: Cài đặt → Dữ liệu → Nhập sessionKey claude.ai");
+                errors.Add(L.T("Có thể dùng cách khác: Cài đặt → Dữ liệu → Nhập sessionKey claude.ai"));
 
             var fail = new FetchResult();
             fail.Ok = false;
@@ -212,7 +212,7 @@ namespace ClaudeUsageTray
                     {
                         string resp = Post(url, body, ctype);
                         var r = new JavaScriptSerializer().DeserializeObject(resp) as Dictionary<string, object>;
-                        if (r == null || !r.ContainsKey("access_token")) { lastErr = "phản hồi làm mới token không hợp lệ"; continue; }
+                        if (r == null || !r.ContainsKey("access_token")) { lastErr = L.T("phản hồi làm mới token không hợp lệ"); continue; }
                         string access = Convert.ToString(r["access_token"]);
                         string refresh = r.ContainsKey("refresh_token") ? Convert.ToString(r["refresh_token"]) : cc.RefreshToken;
                         long expiresIn = 3600;
@@ -233,7 +233,7 @@ namespace ClaudeUsageTray
                         }
                         catch (Exception we)
                         {
-                            return "Đã làm mới token nhưng không ghi lại được file đăng nhập (" + we.Message + "). Có thể phải đăng nhập lại Claude Code";
+                            return L.F("Đã làm mới token nhưng không ghi lại được file đăng nhập ({0}). Có thể phải đăng nhập lại Claude Code", we.Message);
                         }
                         return null;
                     }
@@ -242,13 +242,13 @@ namespace ClaudeUsageTray
                         string m = e.ApiMessage;
                         lastErr = "HTTP " + e.Status + " — " + m;
                         if (m.Contains("invalid_grant"))
-                            return "Refresh token Claude Code đã hết hạn — mở Claude Code và đăng nhập lại (/login)";
+                            return L.T("Refresh token Claude Code đã hết hạn — mở Claude Code và đăng nhập lại (/login)");
                         if (e.Status != 400 && e.Status != 404 && e.Status != 415) break; // lỗi khác: thử URL tiếp theo
                     }
                     catch (Exception e) { lastErr = e.Message; break; }
                 }
             }
-            return "Không tự làm mới được token Claude Code (" + lastErr + "). Mở Claude Code để đăng nhập lại";
+            return L.F("Không tự làm mới được token Claude Code ({0}). Mở Claude Code để đăng nhập lại", lastErr);
         }
 
         static string PickOrg(string json)
@@ -275,7 +275,7 @@ namespace ClaudeUsageTray
         static FetchResult Parse(string json)
         {
             var root = new JavaScriptSerializer().DeserializeObject(json) as Dictionary<string, object>;
-            if (root == null) throw new Exception("phản hồi không hợp lệ");
+            if (root == null) throw new Exception(L.T("phản hồi không hợp lệ"));
             var r = new FetchResult();
             r.Ok = true;
             foreach (var kv in root)
@@ -287,7 +287,7 @@ namespace ClaudeUsageTray
                 else if (kv.Key.StartsWith("seven_day_")) r.Others.Add(w);
             }
             if (r.FiveHour == null && r.Week == null)
-                throw new Exception("tài khoản không trả về giới hạn 5 giờ/tuần");
+                throw new Exception(L.T("tài khoản không trả về giới hạn 5 giờ/tuần"));
             return r;
         }
 
@@ -336,7 +336,7 @@ namespace ClaudeUsageTray
         static Exception Wrap(WebException ex)
         {
             var resp = ex.Response as HttpWebResponse;
-            if (resp == null) return new Exception("lỗi mạng (" + ex.Status + ")");
+            if (resp == null) return new Exception(L.F("lỗi mạng ({0})", ex.Status));
             int code = (int)resp.StatusCode;
             string body = "";
             try

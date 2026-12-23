@@ -355,8 +355,8 @@ namespace ClaudeUsageTray
                         using (var b = new SolidBrush(muted)) g.DrawString("‹", k.FTitle, b, bx, back.Y + 6 * s, k.Sf);
                         bx += 16 * s;
                     }
-                    var tsz0 = g.MeasureString("Cài đặt", k.FTitle, 1000, k.Sf);
-                    using (var b = new SolidBrush(fg)) g.DrawString("Cài đặt", k.FTitle, b, bx, back.Y + (back.Height - tsz0.Height) / 2f, k.Sf);
+                    var tsz0 = g.MeasureString(L.T("Cài đặt"), k.FTitle, 1000, k.Sf);
+                    using (var b = new SolidBrush(fg)) g.DrawString(L.T("Cài đặt"), k.FTitle, b, bx, back.Y + (back.Height - tsz0.Height) / 2f, k.Sf);
                     AddHit(back, "back", CloseSettings);
 
                     float iy = pad + 38 * s;
@@ -379,21 +379,21 @@ namespace ClaudeUsageTray
                                 g.DrawString(TabGlyphs[i], k.FIcon, b, tx, r.Y + (r.Height - k.FIcon.Height) / 2f + 1 * s, k.Sf);
                             tx += 26 * s;
                         }
-                        var tsz = g.MeasureString(TabNames[i], k.FItem, 1000, k.Sf);
+                        var tsz = g.MeasureString(L.T(TabNames[i]), k.FItem, 1000, k.Sf);
                         using (var b = new SolidBrush(sel ? fg : muted))
-                            g.DrawString(TabNames[i], k.FItem, b, tx, r.Y + (r.Height - tsz.Height) / 2f, k.Sf);
+                            g.DrawString(L.T(TabNames[i]), k.FItem, b, tx, r.Y + (r.Height - tsz.Height) / 2f, k.Sf);
                         AddHit(r, hid, () => { tab = idx; hoverId = null; RenderNow(); });
                         iy += 36 * s;
                     }
                     using (var b = new SolidBrush(Color.FromArgb(160, muted)))
-                        g.DrawString("Phiên bản 1.18  ·  Esc để quay lại", k.FTiny, b, sbX + 10 * s, H - pad - 12 * s, k.Sf);
+                        g.DrawString(L.F("Phiên bản {0}  ·  Esc để quay lại", Assembly.GetExecutingAssembly().GetName().Version.ToString(2)), k.FTiny, b, sbX + 10 * s, H - pad - 12 * s, k.Sf);
                     using (var pen = new Pen(Wash(k, 26, 30), 1))
                         g.DrawLine(pen, sbX + sbW + 9 * s, pad, sbX + sbW + 9 * s, H - pad - 22 * s);
 
                     // ---- cột phải: tiêu đề mục + nút đóng
                     float cx = sbX + sbW + 24 * s, cw = W - cx - pad;
                     float y = pad;
-                    using (var b = new SolidBrush(fg)) g.DrawString(TabNames[tab], k.FTitle, b, cx, y, k.Sf);
+                    using (var b = new SolidBrush(fg)) g.DrawString(L.T(TabNames[tab]), k.FTitle, b, cx, y, k.Sf);
                     DrawClose(g, W - pad - 22 * s, y - 2 * s, light, muted);
                     y += 40 * s;
 

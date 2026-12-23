@@ -61,17 +61,17 @@ namespace ClaudeUsageTray
             SetIcon(iconFive, ref hFive, ref drawnFive, five, false, stale);
             SetIcon(iconWeek, ref hWeek, ref drawnWeek, week, true, stale);
 
-            iconFive.Text = Clip("Claude 5 giờ: " + Describe(five, true));
-            iconWeek.Text = Clip("Claude tuần: " + Describe(week, true));
+            iconFive.Text = Clip(L.T("Claude 5 giờ") + ": " + Describe(five, true));
+            iconWeek.Text = Clip(L.T("Claude tuần") + ": " + Describe(week, true));
 
             // tooltip của thanh: không giới hạn 63 ký tự như icon khay
             var tip = new StringBuilder();
-            tip.AppendLine("Phiên 5 giờ: " + Describe(five, true));
-            tip.AppendLine("Tuần: " + Describe(week, true));
+            tip.AppendLine(L.T("Phiên 5 giờ") + ": " + Describe(five, true));
+            tip.AppendLine(L.T("Tuần") + ": " + Describe(week, true));
             if (view != null)
                 foreach (var w in view.Others) tip.AppendLine(PrettyName(w.Key) + ": " + Describe(w, true));
             if (note != null && lastError == null) tip.AppendLine("ⓘ " + note);
-            tip.Append(lastError != null ? "⚠ " + FirstPart(lastError) : (last != null ? "Cập nhật lúc " + lastOkAt.ToString("HH:mm") : "Đang tải…"));
+            tip.Append(lastError != null ? "⚠ " + FirstPart(lastError) : (last != null ? L.F("Cập nhật lúc {0}", lastOkAt.ToString("HH:mm")) : L.T("Đang tải…")));
             pill.SetData(five, week, stale, tip.ToString());
             popup.SetData(view, lastOkAt, lastError, fetching, note);
         }
@@ -85,9 +85,9 @@ namespace ClaudeUsageTray
         static string PrettyName(string key)
         {
             string s = key.StartsWith("seven_day_") ? key.Substring(10) : key;
-            if (s == "oauth_apps") return "Tuần · ứng dụng OAuth";
+            if (s == "oauth_apps") return L.T("Tuần · ứng dụng OAuth");
             if (s.Length > 0) s = char.ToUpper(s[0]) + s.Substring(1).Replace('_', ' ');
-            return "Tuần · " + s;
+            return L.F("Tuần · {0}", s);
         }
 
         static string Describe(UsageWindow w, bool shortForm)
@@ -97,19 +97,16 @@ namespace ClaudeUsageTray
             if (w.ResetsAt.HasValue)
             {
                 if (shortForm)
-                    s += " · reset " + ResetLabel(w.ResetsAt.Value) + " (còn " + Countdown(w.ResetsAt.Value) + ")";
+                    s += " · " + L.F("reset {0} (còn {1})", ResetLabel(w.ResetsAt.Value), Countdown(w.ResetsAt.Value));
                 else
-                    s += "   — đặt lại " + ResetLabel(w.ResetsAt.Value) + " (còn " + Countdown(w.ResetsAt.Value) + ")";
+                    s += "   — " + L.F("đặt lại {0} (còn {1})", ResetLabel(w.ResetsAt.Value), Countdown(w.ResetsAt.Value));
             }
             return s;
         }
 
         static string ResetLabel(DateTime t)
         {
-            if (t.Date == DateTime.Today) return t.ToString("HH:mm");
-            if (t.Date == DateTime.Today.AddDays(1)) return "mai " + t.ToString("HH:mm");
-            string day = t.DayOfWeek == DayOfWeek.Sunday ? "CN" : "T" + ((int)t.DayOfWeek + 1);
-            return day + " " + t.ToString("HH:mm");
+            return L.When(t);
         }
 
         static string Countdown(DateTime t)

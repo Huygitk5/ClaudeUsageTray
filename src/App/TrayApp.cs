@@ -57,6 +57,7 @@ namespace ClaudeUsageTray
         public TrayApp()
         {
             cfg = Config.Load();
+            L.Set(cfg.Lang);
             MascotSprites.SetCurrent(cfg.MascotKind);
             LoadCache();
             ui = new Control();
@@ -98,8 +99,8 @@ namespace ClaudeUsageTray
             if (DateTime.Now < rateUntil)
             {
                 nextFetch = rateUntil;
-                if (last != null) rateNote = "Anthropic đang tạm giới hạn tần suất. Đang hiện số lúc " + lastOkAt.ToString("HH:mm") + ", sẽ thử lại lúc " + rateUntil.ToString("HH:mm") + ".";
-                else lastError = "Anthropic đang tạm giới hạn tần suất (429) | Sẽ tự thử lại lúc " + rateUntil.ToString("HH:mm") + " (đừng bấm Làm mới liên tục)";
+                if (last != null) rateNote = RateNote();
+                else lastError = RateError();
                 RenderAll();
             }
             else if (last != null && DateTime.Now < lastOkAt.AddMinutes(cfg.RefreshMinutes))
@@ -281,9 +282,9 @@ namespace ClaudeUsageTray
         {
             string current = cfg.GetSessionKey() ?? "";
             string hint =
-                "Dán giá trị cookie 'sessionKey' của claude.ai (bắt đầu bằng sk-ant-sid…).\n\n" +
-                "Cách lấy: mở claude.ai trên trình duyệt → F12 → Application (Chrome/Edge) → Cookies → https://claude.ai → sessionKey.\n\n" +
-                "Khóa được mã hóa bằng DPAPI và chỉ lưu trên máy này.";
+                L.T("Dán giá trị cookie 'sessionKey' của claude.ai (bắt đầu bằng sk-ant-sid…).") + "\n\n" +
+                L.T("Cách lấy: mở claude.ai trên trình duyệt → F12 → Application (Chrome/Edge) → Cookies → https://claude.ai → sessionKey.") + "\n\n" +
+                L.T("Khóa được mã hóa bằng DPAPI và chỉ lưu trên máy này.");
             string v = Prompt("Claude Usage Tray — sessionKey", hint, current);
             if (v == null) return;
             v = v.Trim();
@@ -317,11 +318,11 @@ namespace ClaudeUsageTray
                 tb.UseSystemPasswordChar = true;
                 tb.SetBounds(12, 122, 456, 24);
                 var ok = new Button();
-                ok.Text = "Lưu";
+                ok.Text = L.T("Lưu");
                 ok.DialogResult = DialogResult.OK;
                 ok.SetBounds(292, 154, 85, 28);
                 var cancel = new Button();
-                cancel.Text = "Hủy";
+                cancel.Text = L.T("Hủy");
                 cancel.DialogResult = DialogResult.Cancel;
                 cancel.SetBounds(383, 154, 85, 28);
 
@@ -335,20 +336,20 @@ namespace ClaudeUsageTray
         void ShowDetails()
         {
             var sb = new StringBuilder();
-            sb.AppendLine("Trạng thái: " + (lastError == null ? "OK" : "LỖI"));
+            sb.AppendLine(L.F("Trạng thái: {0}", lastError == null ? "OK" : L.T("LỖI")));
             if (lastError != null)
             {
                 sb.AppendLine();
                 foreach (var part in lastError.Split(new[] { " | " }, StringSplitOptions.None))
                     sb.AppendLine("• " + part);
             }
-            if (last != null) { sb.AppendLine(); sb.AppendLine("Lần lấy thành công gần nhất: " + lastOkAt.ToString("HH:mm dd/MM") + " qua " + last.Source); }
+            if (last != null) { sb.AppendLine(); sb.AppendLine(L.F("Lần lấy thành công gần nhất: {0} qua {1}", L.Date(lastOkAt, false), L.T(last.Source))); }
             sb.AppendLine();
-            sb.AppendLine("Nguồn đang chọn: " + cfg.Source + " · sessionKey: " + (string.IsNullOrEmpty(cfg.SessionKeyProtected) ? "chưa nhập" : "đã lưu"));
+            sb.AppendLine(L.F("Nguồn đang chọn: {0} · sessionKey: {1}", cfg.Source, string.IsNullOrEmpty(cfg.SessionKeyProtected) ? L.T("chưa nhập") : L.T("đã lưu")));
             var cc = UsageClient.ReadClaudeCodeCreds();
             if (cc == null)
             {
-                sb.AppendLine("Claude Code: không thấy file đăng nhập tại:");
+                sb.AppendLine(L.T("Claude Code: không thấy file đăng nhập tại:"));
                 foreach (var p in UsageClient.CredentialPaths()) sb.AppendLine("   " + p);
             }
             else
@@ -357,12 +358,12 @@ namespace ClaudeUsageTray
                 if (cc.ExpiresAtMs > 0)
                 {
                     var exp = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(cc.ExpiresAtMs).ToLocalTime();
-                    sb.AppendLine("   Token hết hạn lúc: " + exp.ToString("HH:mm dd/MM/yyyy") + (cc.Expired ? "  (ĐÃ HẾT HẠN)" : "  (còn hạn)"));
+                    sb.AppendLine("   " + L.F(cc.Expired ? L.T("Token đã hết hạn lúc: {0}") : L.T("Token còn hạn tới: {0}"), L.Date(exp, true)));
                 }
-                sb.AppendLine("   Có refresh token: " + (cc.RefreshToken != null ? "có" : "không"));
-                if (cc.Scopes != null) sb.AppendLine("   Quyền (scopes): " + cc.Scopes);
+                sb.AppendLine("   " + L.F("Có refresh token: {0}", cc.RefreshToken != null ? L.T("có") : L.T("không")));
+                if (cc.Scopes != null) sb.AppendLine("   " + L.F("Quyền (scopes): {0}", cc.Scopes));
             }
-            MessageBox.Show(sb.ToString(), "Claude Usage Tray — chi tiết", MessageBoxButtons.OK,
+            MessageBox.Show(sb.ToString(), L.T("Claude Usage Tray — chi tiết"), MessageBoxButtons.OK,
                 lastError == null ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
         }
 

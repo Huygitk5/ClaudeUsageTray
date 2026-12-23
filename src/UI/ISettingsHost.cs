@@ -26,6 +26,7 @@ namespace ClaudeUsageTray
         bool Autostart { get; }
         bool HasSessionKey { get; }
         void ToggleAutostart();
+        void SetLang(string lang);
         void ToggleShow(string which);
         void ResetPillPos();
         void ResetPillSize();

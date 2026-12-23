@@ -24,22 +24,22 @@ namespace ClaudeUsageTray
         void DrawTabDisplay(Sx k, float x, float y, float w)
         {
             float s = k.S;
-            y = SToggle(k, x, y, w, "Thanh trên taskbar", cfg.ShowPill, "t_pill", () => Host.ToggleShow("pill"));
-            y = SToggle(k, x, y, w, "Icon khay · phiên 5 giờ", cfg.ShowFiveHour, "t_five", () => Host.ToggleShow("five"));
-            y = SToggle(k, x, y, w, "Icon khay · tuần", cfg.ShowWeek, "t_week", () => Host.ToggleShow("week"));
+            y = SToggle(k, x, y, w, L.T("Thanh trên taskbar"), cfg.ShowPill, "t_pill", () => Host.ToggleShow("pill"));
+            y = SToggle(k, x, y, w, L.T("Icon khay · phiên 5 giờ"), cfg.ShowFiveHour, "t_five", () => Host.ToggleShow("five"));
+            y = SToggle(k, x, y, w, L.T("Icon khay · tuần"), cfg.ShowWeek, "t_week", () => Host.ToggleShow("week"));
             y += 12 * s;
             float bw = (w - 8 * s) / 2, bh = 34 * s;
-            SBtn(k, new RectangleF(x, y, bw, bh), "Đặt lại vị trí", null, "b_pos", () => Do(() => Host.ResetPillPos()), null);
-            SBtn(k, new RectangleF(x + bw + 8 * s, y, bw, bh), "Đặt lại cỡ thanh", null, "b_size", () => Do(() => Host.ResetPillSize()), null);
+            SBtn(k, new RectangleF(x, y, bw, bh), L.T("Đặt lại vị trí"), null, "b_pos", () => Do(() => Host.ResetPillPos()), null);
+            SBtn(k, new RectangleF(x + bw + 8 * s, y, bw, bh), L.T("Đặt lại cỡ thanh"), null, "b_size", () => Do(() => Host.ResetPillSize()), null);
             y += bh + 12 * s;
-            SHint(k, x, y, w, "Kéo giữa thanh để di chuyển. Kéo mép trái/phải, hoặc giữ Ctrl và lăn chuột trên thanh, để đổi cỡ. Luôn còn ít nhất một chỗ hiển thị.");
+            SHint(k, x, y, w, L.T("Kéo giữa thanh để di chuyển. Kéo mép trái/phải, hoặc giữ Ctrl và lăn chuột trên thanh, để đổi cỡ. Luôn còn ít nhất một chỗ hiển thị."));
         }
 
         void DrawTabMascot(Sx k, float x, float y, float w)
         {
             float s = k.S;
             var g = k.G;
-            y = SToggle(k, x, y, w, "Hiện linh vật trước vòng 5 giờ", cfg.ShowMascot, "t_pet", () => Host.ToggleMascot());
+            y = SToggle(k, x, y, w, L.T("Hiện linh vật trước vòng 5 giờ"), cfg.ShowMascot, "t_pet", () => Host.ToggleMascot());
             y += 6 * s;
             int n = MascotSprites.Kinds.Length;
             float gap = 6 * s, tw = (w - gap * (n - 1)) / n, th = tw + 22 * s;
@@ -60,19 +60,19 @@ namespace ClaudeUsageTray
                     g.DrawImage(img, r.X + (r.Width - img.Width) / 2f, r.Bottom - 22 * s - img.Height * MascotSprites.AnchorY + 2 * s, img.Width, img.Height);
                     g.Restore(st);
                 }
-                var tsz = g.MeasureString(PetShort[i], k.FTiny, 1000, k.Sf);
+                var tsz = g.MeasureString(L.T(PetShort[i]), k.FTiny, 1000, k.Sf);
                 using (var b = new SolidBrush(sel ? k.Fg : k.Muted))
-                    g.DrawString(PetShort[i], k.FTiny, b, r.X + (r.Width - tsz.Width) / 2f, r.Bottom - 17 * s, k.Sf);
+                    g.DrawString(L.T(PetShort[i]), k.FTiny, b, r.X + (r.Width - tsz.Width) / 2f, r.Bottom - 17 * s, k.Sf);
                 if (has) AddHit(r, hid, () => Do(() => Host.ChooseMascot(kind)));
             }
             y += th + 16 * s;
-            y = SLabel(k, x, y, "Xem thử");
+            y = SLabel(k, x, y, L.T("Xem thử"));
             float bw = (w - 16 * s) / 3, bh = 34 * s;
-            SBtn(k, new RectangleF(x, y, bw, bh), "Đang chạy", null, "d_busy", () => Do(() => Host.Demo("busy")), null);
-            SBtn(k, new RectangleF(x + bw + 8 * s, y, bw, bh), "Ngủ", null, "d_sleep", () => Do(() => Host.Demo("sleep")), null);
-            SBtn(k, new RectangleF(x + 2 * (bw + 8 * s), y, bw, bh), "Đặt lại", null, "d_reset", () => Do(() => Host.Demo("reset")), null);
+            SBtn(k, new RectangleF(x, y, bw, bh), L.T("Đang chạy"), null, "d_busy", () => Do(() => Host.Demo("busy")), null);
+            SBtn(k, new RectangleF(x + bw + 8 * s, y, bw, bh), L.T("Ngủ"), null, "d_sleep", () => Do(() => Host.Demo("sleep")), null);
+            SBtn(k, new RectangleF(x + 2 * (bw + 8 * s), y, bw, bh), L.T("Đặt lại"), null, "d_reset", () => Do(() => Host.Demo("reset")), null);
             y += bh + 12 * s;
-            SHint(k, x, y, w, "Bấm vào linh vật trên thanh hoặc trong bảng thông tin để nó phản ứng.");
+            SHint(k, x, y, w, L.T("Bấm vào linh vật trên thanh hoặc trong bảng thông tin để nó phản ứng."));
         }
 
         void DrawTabDecor(Sx k, float x, float y, float w)
@@ -81,9 +81,9 @@ namespace ClaudeUsageTray
             var g = k.G;
             string today = Decor.AutoKey(DateTime.Now);
             string mode = string.IsNullOrEmpty(cfg.DecorMode) ? "auto" : cfg.DecorMode;
-            y = SLabel(k, x, y, "Hôm nay: " + Decor.NameOf(today));
+            y = SLabel(k, x, y, L.F("Hôm nay: {0}", L.T(Decor.NameOf(today))));
             var tags = new List<string> { "auto", "off" };
-            var names = new List<string> { "Tự động", "Tắt" };
+            var names = new List<string> { L.T("Tự động"), L.T("Tắt") };
             tags.AddRange(Decor.Keys);
             names.AddRange(DecoShort);
             int cols = 3;
@@ -104,40 +104,40 @@ namespace ClaudeUsageTray
                     Color dc = th != null ? th.Tint : k.Muted;
                     using (var b = new SolidBrush(Color.FromArgb(255, dc))) g.FillEllipse(b, dx - dr, dy - dr, 2 * dr, 2 * dr);
                 }
-                var tsz = g.MeasureString(names[i], k.FBtn, 1000, k.Sf);
+                var tsz = g.MeasureString(L.T(names[i]), k.FBtn, 1000, k.Sf);
                 using (var b = new SolidBrush(sel ? k.Fg : (tag == "off" ? k.Muted : k.Fg)))
-                    g.DrawString(names[i], k.FBtn, b, r.X + 22 * s, r.Y + (r.Height - tsz.Height) / 2f, k.Sf);
+                    g.DrawString(L.T(names[i]), k.FBtn, b, r.X + 22 * s, r.Y + (r.Height - tsz.Height) / 2f, k.Sf);
                 if (tag == today && tag != mode)
                     using (var b = new SolidBrush(k.Acc)) g.FillEllipse(b, r.Right - 9 * s, r.Y + 6 * s, 4 * s, 4 * s);
                 AddHit(r, hid, () => Do(() => Host.ChooseDecor(tag)));
             }
             int rows = (tags.Count + cols - 1) / cols;
             y += rows * chH + (rows - 1) * gap + 8 * s;
-            y = SToggle(k, x, y, w, "Hạt rơi quanh thanh taskbar", cfg.DecorPill, "t_decopill", () => Host.ToggleDecorPill());
+            y = SToggle(k, x, y, w, L.T("Hạt rơi quanh thanh taskbar"), cfg.DecorPill, "t_decopill", () => Host.ToggleDecorPill());
             y += 2 * s;
-            SHint(k, x, y, w, "Chấm nhỏ ở góc: chủ đề của hôm nay. Tết và Trung thu tính theo âm lịch.");
+            SHint(k, x, y, w, L.T("Chấm nhỏ ở góc: chủ đề của hôm nay. Tết và Trung thu tính theo âm lịch."));
         }
 
         void DrawTabEffects(Sx k, float x, float y, float w)
         {
             float s = k.S;
-            y = SToggle(k, x, y, w, "Chuyển động khi số liệu đổi", cfg.AnimateChanges, "t_fxch", () => Host.ToggleEffect("change"));
-            y = SToggle(k, x, y, w, "Chấm báo Claude Code đang chạy", cfg.ShowActivity, "t_fxact", () => Host.ToggleEffect("activity"));
-            y = SToggle(k, x, y, w, "Hiệu ứng khi giới hạn đặt lại", cfg.ResetEffect, "t_fxrs", () => Host.ToggleEffect("reset"));
+            y = SToggle(k, x, y, w, L.T("Chuyển động khi số liệu đổi"), cfg.AnimateChanges, "t_fxch", () => Host.ToggleEffect("change"));
+            y = SToggle(k, x, y, w, L.T("Chấm báo Claude Code đang chạy"), cfg.ShowActivity, "t_fxact", () => Host.ToggleEffect("activity"));
+            y = SToggle(k, x, y, w, L.T("Hiệu ứng khi giới hạn đặt lại"), cfg.ResetEffect, "t_fxrs", () => Host.ToggleEffect("reset"));
             y += 12 * s;
-            y = SLabel(k, x, y, "Xem thử");
+            y = SLabel(k, x, y, L.T("Xem thử"));
             float bw = (w - 8 * s) / 2, bh = 34 * s;
-            SBtn(k, new RectangleF(x, y, bw, bh), "Số liệu đổi", null, "d_change", () => Do(() => Host.Demo("change")), null);
-            SBtn(k, new RectangleF(x + bw + 8 * s, y, bw, bh), "Giới hạn đặt lại", null, "d_reset2", () => Do(() => Host.Demo("reset")), null);
+            SBtn(k, new RectangleF(x, y, bw, bh), L.T("Số liệu đổi"), null, "d_change", () => Do(() => Host.Demo("change")), null);
+            SBtn(k, new RectangleF(x + bw + 8 * s, y, bw, bh), L.T("Giới hạn đặt lại"), null, "d_reset2", () => Do(() => Host.Demo("reset")), null);
             y += bh + 12 * s;
-            SHint(k, x, y, w, "Tự tắt chuyển động khi Windows tắt Animation effects (Settings → Accessibility → Visual effects).");
+            SHint(k, x, y, w, L.T("Tự tắt chuyển động khi Windows tắt Animation effects (Settings → Accessibility → Visual effects)."));
         }
 
         void DrawTabSteps(Sx k, float x, float y, float w, double? p5, double? p7)
         {
             float s = k.S;
             var g = k.G;
-            y = SLabel(k, x, y, "Mốc vàng · cam · đỏ (% đã dùng)");
+            y = SLabel(k, x, y, L.T("Mốc vàng · cam · đỏ (% đã dùng)"));
             int sel = -1;
             var labels = new string[StepPresets.Length];
             for (int i = 0; i < StepPresets.Length; i++)
@@ -149,7 +149,7 @@ namespace ClaudeUsageTray
             y = SSeg(k, x, y, w, labels, sel, "steps", i => Host.SetSteps(StepPresets[i][0], StepPresets[i][1], StepPresets[i][2]));
             y += 18 * s;
 
-            var items = new[] { new { Name = "Phiên 5 giờ", Week = false, Pct = p5 }, new { Name = "Tuần", Week = true, Pct = p7 } };
+            var items = new[] { new { Name = L.T("Phiên 5 giờ"), Week = false, Pct = p5 }, new { Name = L.T("Tuần"), Week = true, Pct = p7 } };
             int[] stops = { 0, cfg.Step1, cfg.Step2, cfg.Step3, 100 };
             foreach (var it in items)
             {
@@ -192,31 +192,31 @@ namespace ClaudeUsageTray
                 }
                 y += 8 * s + 26 * s;
             }
-            SHint(k, x, y, w, "Từ mốc cam: số % đổi màu và có thông báo; tới mốc đỏ báo thêm một lần.");
+            SHint(k, x, y, w, L.T("Từ mốc cam: số % đổi màu và có thông báo; tới mốc đỏ báo thêm một lần."));
         }
 
         void DrawTabData(Sx k, float x, float y, float w)
         {
             float s = k.S;
             var g = k.G;
-            y = SLabel(k, x, y, "Cập nhật mỗi");
+            y = SLabel(k, x, y, L.T("Cập nhật mỗi"));
             int rsel = Array.IndexOf(RefreshPresets, cfg.RefreshMinutes);
-            y = SSeg(k, x, y, w, new[] { "5 phút", "10 phút", "15 phút", "30 phút" }, rsel, "freq", i => Host.SetRefresh(RefreshPresets[i]));
+            y = SSeg(k, x, y, w, new[] { L.T("5 phút"), L.T("10 phút"), L.T("15 phút"), L.T("30 phút") }, rsel, "freq", i => Host.SetRefresh(RefreshPresets[i]));
             y += 12 * s;
-            y = SLabel(k, x, y, "Nguồn dữ liệu");
+            y = SLabel(k, x, y, L.T("Nguồn dữ liệu"));
             int ssel = Array.IndexOf(SourceKeys, cfg.Source);
-            y = SSeg(k, x, y, w, new[] { "Tự động", "Claude Code", "claude.ai" }, ssel, "src", i => Host.SetSource(SourceKeys[i]));
+            y = SSeg(k, x, y, w, new[] { L.T("Tự động"), "Claude Code", "claude.ai" }, ssel, "src", i => Host.SetSource(SourceKeys[i]));
             y += 6 * s;
-            y = SToggle(k, x, y, w, "Tự làm mới token Claude Code", cfg.AllowTokenRefresh, "t_token", () => Host.ToggleTokenRefresh());
+            y = SToggle(k, x, y, w, L.T("Tự làm mới token Claude Code"), cfg.AllowTokenRefresh, "t_token", () => Host.ToggleTokenRefresh());
             y += 6 * s;
 
             bool saved = Host != null && Host.HasSessionKey;
             float bh = 32 * s, bIn = 78 * s, bDel = 58 * s;
             float bxIn = x + w - bIn;
-            SBtn(k, new RectangleF(bxIn, y, bIn, bh), saved ? "Đổi…" : "Nhập…", null, "b_key", () => { HidePopup(); if (Host != null) Host.AskSessionKey(); }, null);
+            SBtn(k, new RectangleF(bxIn, y, bIn, bh), saved ? L.T("Đổi…") : L.T("Nhập…"), null, "b_key", () => { HidePopup(); if (Host != null) Host.AskSessionKey(); }, null);
             if (saved)
-                SBtn(k, new RectangleF(bxIn - 6 * s - bDel, y, bDel, bh), "Xóa", null, "b_keydel", () => Do(() => Host.ClearSessionKey()), null);
-            string st = "sessionKey claude.ai: " + (saved ? "đã lưu" : "chưa nhập");
+                SBtn(k, new RectangleF(bxIn - 6 * s - bDel, y, bDel, bh), L.T("Xóa"), null, "b_keydel", () => Do(() => Host.ClearSessionKey()), null);
+            string st = "sessionKey claude.ai: " + (saved ? L.T("đã lưu") : L.T("chưa nhập"));
             var tsz = g.MeasureString(st, k.FSmall, 1000, k.Sf);
             using (var b = new SolidBrush(k.Muted)) g.DrawString(st, k.FSmall, b, x, y + (bh - tsz.Height) / 2f, k.Sf);
         }
@@ -225,16 +225,24 @@ namespace ClaudeUsageTray
         {
             float s = k.S;
             bool auto = Host != null && Host.Autostart;
-            y = SToggle(k, x, y, w, "Khởi động cùng Windows", auto, "t_auto", () => Host.ToggleAutostart());
+            y = SToggle(k, x, y, w, L.T("Khởi động cùng Windows"), auto, "t_auto", () => Host.ToggleAutostart());
+            y += 4 * s;
+
+            // ngôn ngữ: nhãn luôn ghi cả hai thứ tiếng để ai cũng tìm được
+            const string langLabel = "Ngôn ngữ · Language";
+            var lsz = k.G.MeasureString(langLabel, k.FItem, 1000, k.Sf);
+            using (var b = new SolidBrush(k.Fg)) k.G.DrawString(langLabel, k.FItem, b, x, y + (32 * s - lsz.Height) / 2f, k.Sf);
+            y += 30 * s;
+            y = SSeg(k, x, y, w, new[] { L.T("Theo Windows"), "Tiếng Việt", "English" }, Array.IndexOf(L.Modes, cfg.Lang), "lang", i => Host.SetLang(L.Modes[i]));
             y += 10 * s;
-            float bh = 34 * s;
-            SBtn(k, new RectangleF(x, y, w, bh), "Chi tiết và chẩn đoán…", "\uE946", "b_diag", () => { HidePopup(); if (Host != null) Host.ShowDetails(); }, null);
+            float bh = 32 * s;
+            float hw = (w - 8 * s) / 2;
+            SBtn(k, new RectangleF(x, y, hw, bh), L.T("Chẩn đoán…"), "\uE946", "b_diag", () => { HidePopup(); if (Host != null) Host.ShowDetails(); }, null);
+            SBtn(k, new RectangleF(x + hw + 8 * s, y, hw, bh), L.T("Trang Usage"), "\uE8A7", "b_usage", () => { HidePopup(); if (Host != null) Host.OpenUsage(); }, null);
             y += bh + 8 * s;
-            SBtn(k, new RectangleF(x, y, w, bh), "Mở trang Usage trên claude.ai", "\uE8A7", "b_usage", () => { HidePopup(); if (Host != null) Host.OpenUsage(); }, null);
-            y += bh + 8 * s;
-            SBtn(k, new RectangleF(x, y, w, bh), "Thoát Claude Usage Tray", "\uE7E8", "b_exit", () => { HidePopup(); if (Host != null) Host.Exit(); }, danger);
+            SBtn(k, new RectangleF(x, y, w, bh), L.T("Thoát Claude Usage Tray"), "\uE7E8", "b_exit", () => { HidePopup(); if (Host != null) Host.Exit(); }, danger);
             y += bh + 12 * s;
-            SHint(k, x, y, w, "Gỡ bỏ: tắt Khởi động cùng Windows → Thoát, rồi xóa thư mục app và %APPDATA%\\ClaudeUsageTray.");
+            SHint(k, x, y, w, L.T("Gỡ bỏ: tắt Khởi động cùng Windows → Thoát, rồi xóa thư mục app và %APPDATA%\\ClaudeUsageTray."));
         }
     }
 }

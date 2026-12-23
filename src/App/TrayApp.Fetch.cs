@@ -46,12 +46,12 @@ namespace ClaudeUsageTray
             {
                 if (DateTime.Now < rateUntil)
                 {
-                    Flash("Đang tạm hoãn tới " + rateUntil.ToString("HH:mm") + " để Anthropic không chặn thêm");
+                    Flash(L.F("Đang tạm hoãn tới {0} để Anthropic không chặn thêm", rateUntil.ToString("HH:mm")));
                     return;
                 }
                 if ((DateTime.Now - lastCallAt).TotalSeconds < 60)
                 {
-                    Flash("Vừa cập nhật xong — thử lại sau khoảng 1 phút");
+                    Flash(L.T("Vừa cập nhật xong — thử lại sau khoảng 1 phút"));
                     return;
                 }
             }
@@ -70,6 +70,18 @@ namespace ClaudeUsageTray
                 try { ui.BeginInvoke((Action)(() => OnFetched(r))); } catch { }
             });
         }
+
+        string RateNote()
+        {
+            return L.F("Anthropic đang tạm giới hạn tần suất. Đang hiện số lúc {0}, sẽ thử lại lúc {1}.", lastOkAt.ToString("HH:mm"), rateUntil.ToString("HH:mm"));
+        }
+
+        string RetryText()
+        {
+            return L.F("Sẽ tự thử lại lúc {0} (đừng bấm Làm mới liên tục)", rateUntil.ToString("HH:mm"));
+        }
+
+        string RateError() { return L.T("Anthropic đang tạm giới hạn tần suất (429)") + " | " + RetryText(); }
 
         void Flash(string msg)
         {
@@ -104,11 +116,11 @@ namespace ClaudeUsageTray
                 if (last != null)
                 {
                     lastError = null;
-                    rateNote = "Anthropic đang tạm giới hạn tần suất. Đang hiện số lúc " + lastOkAt.ToString("HH:mm") + ", sẽ thử lại lúc " + rateUntil.ToString("HH:mm") + ".";
+                    rateNote = RateNote();
                 }
                 else
                 {
-                    lastError = r.Error + " | Sẽ tự thử lại lúc " + rateUntil.ToString("HH:mm") + " (đừng bấm Làm mới liên tục)";
+                    lastError = r.Error + " | " + RetryText();
                 }
                 SaveCache();
             }
@@ -131,10 +143,9 @@ namespace ClaudeUsageTray
                 if (lvl < 2) continue;
                 string id = w.Key + "|" + lvl + "|" + (w.ResetsAt.HasValue ? w.ResetsAt.Value.ToString("o") : "");
                 if (!warned.Add(id)) continue;
-                string name = w.Key == "five_hour" ? "phiên 5 giờ" : "tuần";
-                string msg = string.Format("Đã dùng {0}% giới hạn {1}.", Math.Round(w.Percent.Value), name);
-                if (w.ResetsAt.HasValue) msg += " Đặt lại " + ResetLabel(w.ResetsAt.Value) + ".";
-                Notify(lvl == 3 ? "Claude sắp chạm giới hạn" : "Claude: mức dùng đang cao", msg);
+                string msg = L.F(w.Key == "five_hour" ? L.T("Đã dùng {0}% giới hạn phiên 5 giờ.") : L.T("Đã dùng {0}% giới hạn tuần."), Math.Round(w.Percent.Value));
+                if (w.ResetsAt.HasValue) msg += " " + L.F("Đặt lại {0}.", ResetLabel(w.ResetsAt.Value));
+                Notify(lvl == 3 ? L.T("Claude sắp chạm giới hạn") : L.T("Claude: mức dùng đang cao"), msg);
             }
         }
 

@@ -73,7 +73,7 @@ namespace ClaudeUsageTray
                 }
                 catch { }
                 string b = Body.Trim();
-                if (b.StartsWith("<")) return "phản hồi HTML (có thể bị chặn)";
+                if (b.StartsWith("<")) return L.T("phản hồi HTML (có thể bị chặn)");
                 return b.Length > 160 ? b.Substring(0, 160) + "…" : b;
             }
         }

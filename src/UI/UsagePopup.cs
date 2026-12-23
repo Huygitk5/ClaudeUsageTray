@@ -170,26 +170,23 @@ namespace ClaudeUsageTray
         static string PrettyName(string key)
         {
             string s = key.StartsWith("seven_day_") ? key.Substring(10) : key;
-            if (s == "oauth_apps") return "Tuần · ứng dụng OAuth";
+            if (s == "oauth_apps") return L.T("Tuần · ứng dụng OAuth");
             if (s.Length > 0) s = char.ToUpper(s[0]) + s.Substring(1).Replace('_', ' ');
-            return "Tuần · " + s;
+            return L.F("Tuần · {0}", s);
         }
 
         static string ResetLabel(DateTime t)
         {
-            if (t.Date == DateTime.Today) return t.ToString("HH:mm");
-            if (t.Date == DateTime.Today.AddDays(1)) return "mai " + t.ToString("HH:mm");
-            string day = t.DayOfWeek == DayOfWeek.Sunday ? "CN" : "T" + ((int)t.DayOfWeek + 1);
-            return day + " " + t.ToString("HH:mm");
+            return L.When(t);
         }
 
         static string Countdown(DateTime t)
         {
             var d = t - DateTime.Now;
-            if (d.TotalMinutes < 1) return "<1 phút";
-            if (d.TotalDays >= 1) return string.Format("{0} ngày {1} giờ", (int)d.TotalDays, d.Hours);
-            if (d.TotalHours >= 1) return string.Format("{0} giờ {1:00} phút", (int)d.TotalHours, d.Minutes);
-            return string.Format("{0} phút", d.Minutes);
+            if (d.TotalMinutes < 1) return L.T("<1 phút");
+            if (d.TotalDays >= 1) return L.F("{0} ngày {1} giờ", (int)d.TotalDays, d.Hours);
+            if (d.TotalHours >= 1) return L.F("{0} giờ {1:00} phút", (int)d.TotalHours, d.Minutes);
+            return L.F("{0} phút", d.Minutes);
         }
     }
 }

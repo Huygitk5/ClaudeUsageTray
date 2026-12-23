@@ -100,17 +100,17 @@ namespace ClaudeUsageTray
 
                     // ---- tiêu đề + nút đóng
                     float y = pad;
-                    using (var b = new SolidBrush(fg)) g.DrawString("Mức dùng Claude", fTitle, b, x0, y, sf);
-                    string sub = fetching ? "Đang cập nhật…" : (data != null ? data.Source.Replace(" (đã tự làm mới token)", "") + " · " + okAt.ToString("HH:mm") : "");
-                    if (decoT != null && sub.Length > 0) sub += " · " + decoT.Name;
+                    using (var b = new SolidBrush(fg)) g.DrawString(L.T("Mức dùng Claude"), fTitle, b, x0, y, sf);
+                    string sub = fetching ? L.T("Đang cập nhật…") : (data != null ? data.Source.Replace(" (đã tự làm mới token)", "") + " · " + okAt.ToString("HH:mm") : "");
+                    if (decoT != null && sub.Length > 0) sub += " · " + L.T(decoT.Name);
                     using (var b = new SolidBrush(muted)) g.DrawString(sub, fSmall, b, x0 + 1 * s, y + 24 * s, sf);
                     DrawClose(g, W - pad - 22 * s, y - 2 * s, light, muted);
                     y += headH;
 
                     // ---- 2 chỉ số chính
-                    DrawRow(g, x0, y, rw, five, false, "Phiên 5 giờ", light, stale, fg, muted, fLabel, fSmall, fBig, sf);
+                    DrawRow(g, x0, y, rw, five, false, L.T("Phiên 5 giờ"), light, stale, fg, muted, fLabel, fSmall, fBig, sf);
                     y += rowH;
-                    DrawRow(g, x0, y, rw, week, true, "Tuần · mọi model", light, stale, fg, muted, fLabel, fSmall, fBig, sf);
+                    DrawRow(g, x0, y, rw, week, true, L.T("Tuần · mọi model"), light, stale, fg, muted, fLabel, fSmall, fBig, sf);
                     y += rowH;
 
                     // ---- giới hạn tuần theo model (nếu có)
@@ -173,7 +173,7 @@ namespace ClaudeUsageTray
 
                     // ---- hàng nút
                     float bw = (W - 2 * pad - 2 * 6 * s) / 3f, bh = 36 * s;
-                    string[] labels = { "Làm mới", "Trang Usage", "Cài đặt" };
+                    string[] labels = { L.T("Làm mới"), L.T("Trang Usage"), L.T("Cài đặt") };
                     string[] glyphs = { "\uE72C", "\uE8A7", "\uE713" };
                     string[] ids = { "refresh", "open", "settings" };
                     for (int i = 0; i < 3; i++)
@@ -229,7 +229,7 @@ namespace ClaudeUsageTray
 
             if (win != null && win.ResetsAt.HasValue)
             {
-                string line = "Đặt lại " + ResetLabel(win.ResetsAt.Value) + "  ·  còn " + Countdown(win.ResetsAt.Value);
+                string line = L.F("Đặt lại {0}  ·  còn {1}", ResetLabel(win.ResetsAt.Value), Countdown(win.ResetsAt.Value));
                 using (var b = new SolidBrush(muted)) g.DrawString(line, fSmall, b, x, y + 50 * s, sf);
             }
         }

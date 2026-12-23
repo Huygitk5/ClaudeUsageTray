@@ -45,6 +45,8 @@ namespace ClaudeUsageTray
         public string DecorMode { get; set; }          // auto | off | tên một chủ đề (spring, tet, noel…)
         public bool DecorPill { get; set; }            // hạt rơi quanh thanh taskbar
 
+        public string Lang { get; set; }               // auto (theo Windows) | vi | en
+
         public Config()
         {
             RefreshMinutes = 10;
@@ -69,7 +71,8 @@ namespace ClaudeUsageTray
             MascotKind = "meo";
             DecorMode = "auto";
             DecorPill = true;
-            ConfigVersion = 9;
+            Lang = "auto";
+            ConfigVersion = 10;
         }
 
         static string Dir
@@ -105,6 +108,8 @@ namespace ClaudeUsageTray
                         if (string.IsNullOrEmpty(c.MascotKind)) c.MascotKind = "meo";
                         if (c.ConfigVersion < 9) { c.DecorMode = "auto"; c.DecorPill = true; c.ConfigVersion = 9; }
                         if (string.IsNullOrEmpty(c.DecorMode)) c.DecorMode = "auto";
+                        if (c.ConfigVersion < 10) { c.Lang = "vi"; c.ConfigVersion = 10; } // người dùng cũ: giữ tiếng Việt
+                        if (Array.IndexOf(L.Modes, c.Lang) < 0) c.Lang = "auto";
                         if (c.PillScale < 0.6 || c.PillScale > 1.0) c.PillScale = 1.0;
                         if (c.RefreshMinutes < 5) c.RefreshMinutes = 5;
                         if (c.Step1 <= 0 || c.Step2 <= c.Step1 || c.Step3 <= c.Step2) { c.Step1 = 50; c.Step2 = 75; c.Step3 = 90; }

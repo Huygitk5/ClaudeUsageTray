@@ -1,5 +1,12 @@
 # Nhật ký thay đổi
 
+## 1.20.0
+
+- Thêm **tiếng Anh** cho toàn bộ app: Cài đặt → Hệ thống → Ngôn ngữ · Language. Đổi có hiệu lực ngay.
+- Máy cài mới tự chọn theo Windows. Ai đang dùng bản cũ thì vẫn giữ tiếng Việt.
+- Thêm `README.en.md`.
+- **Sửa:** số phiên bản trong bảng cài đặt bị ghi cố định 1.18, giờ lấy đúng từ file `.exe`.
+
 ## 1.19.0
 
 - Bảng thông tin (bấm chuột trái) có thêm hai thẻ nhiệt độ **CPU** và **GPU**, kèm đường biểu đồ. Không hiện trên thanh taskbar.
