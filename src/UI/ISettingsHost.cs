@@ -31,6 +31,7 @@ namespace ClaudeUsageTray
         void ResetPillPos();
         void ResetPillSize();
         void ToggleMascot();
+        void ToggleWalk();
         void ChooseMascot(string kind);
         void ChooseDecor(string tag);
         void ToggleDecorPill();

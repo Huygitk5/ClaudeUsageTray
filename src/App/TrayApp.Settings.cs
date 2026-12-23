@@ -58,6 +58,7 @@ namespace ClaudeUsageTray
         void ISettingsHost.ResetPillPos() { pill.ResetPosition(); }
         void ISettingsHost.ResetPillSize() { pill.ResetSize(); }
         void ISettingsHost.ToggleMascot() { cfg.ShowMascot = !cfg.ShowMascot; SaveEffects(); }
+        void ISettingsHost.ToggleWalk() { cfg.MascotWalk = !cfg.MascotWalk; cfg.Save(); }
         void ISettingsHost.ChooseMascot(string kind) { ChooseMascot(kind); }
         void ISettingsHost.ChooseDecor(string tag) { ChooseDecor(tag); }
         void ISettingsHost.ToggleDecorPill() { cfg.DecorPill = !cfg.DecorPill; cfg.Save(); pill.DecorChanged(); }
@@ -76,6 +77,7 @@ namespace ClaudeUsageTray
             else if (which == "reset") pill.DemoReset();
             else if (which == "busy") pill.DemoBusy();
             else if (which == "sleep") pill.DemoSleep();
+            else if (which == "walk") pill.DemoWalk();
         }
 
         void ISettingsHost.SetSteps(int a, int b, int c)

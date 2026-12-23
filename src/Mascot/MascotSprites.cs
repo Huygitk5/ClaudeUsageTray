@@ -122,13 +122,27 @@ namespace ClaudeUsageTray
             return sheet;
         }
 
+        // ---- dáng đi (bản 1.21): <tên>-walk.png, 8 ô cùng cỡ, mặt hướng sang phải
+        public const int WalkCount = 8;
+
+        static Bitmap WalkSheet { get { return LoadSheet((LoadSheet(current) != null ? current : "meo") + "-walk"); } }
+        public static bool WalkAvailable { get { return Available && WalkSheet != null; } }
+
+        public static Bitmap GetWalk(int frame, int h)
+        {
+            return Cell(WalkSheet, Math.Max(0, Math.Min(WalkCount - 1, frame)), WalkCount, h, 100);
+        }
+
         // ảnh của một tư thế ở chiều cao h pixel; thu nhỏ chất lượng cao một lần rồi giữ lại
         public static Bitmap Get(int pose, int h)
         {
-            var sheet = Sheet;
+            return Cell(Sheet, Math.Max(0, Math.Min(Count - 1, pose)), Count, h, 0);
+        }
+
+        static Bitmap Cell(Bitmap sheet, int index, int count, int h, int keyBase)
+        {
             if (sheet == null || h < 4) return null;
-            pose = Math.Max(0, Math.Min(Count - 1, pose));
-            long key = (long)pose * 100000 + h;
+            long key = (long)(keyBase + index) * 100000 + h;
             Bitmap bmp;
             if (cache.TryGetValue(key, out bmp)) return bmp;
             if (cache.Count > 60)
@@ -136,7 +150,7 @@ namespace ClaudeUsageTray
                 foreach (var b in cache.Values) b.Dispose();
                 cache.Clear();
             }
-            float cw = sheet.Width / (float)Count;
+            float cw = sheet.Width / (float)count;
             int w = Math.Max(1, (int)Math.Round(h * cw / sheet.Height));
             bmp = new Bitmap(w, h, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
             using (var g = Graphics.FromImage(bmp))
@@ -147,7 +161,7 @@ namespace ClaudeUsageTray
                 g.PixelOffsetMode = PixelOffsetMode.HighQuality;
                 g.CompositingQuality = CompositingQuality.HighQuality;
                 g.Clear(Color.Transparent);
-                g.DrawImage(sheet, new Rectangle(0, 0, w, h), pose * cw, 0, cw, sheet.Height, GraphicsUnit.Pixel, ia);
+                g.DrawImage(sheet, new Rectangle(0, 0, w, h), index * cw, 0, cw, sheet.Height, GraphicsUnit.Pixel, ia);
             }
             cache[key] = bmp;
             return bmp;

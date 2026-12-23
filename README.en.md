@@ -30,6 +30,7 @@ Prefer not to build? Download the `.zip` from **Releases** when one is available
 - **Left-click** opens the popup. **Right-click** opens settings.
 - **Drag the middle** to move the bar. **Drag an edge**, or hold Ctrl and scroll, to resize it.
 - The bar hides when an app is full screen.
+- Every few minutes, the mascot hops off for a walk along the taskbar. Clicks pass through it. Click the paw prints on the bar to call it back.
 
 **Popup**
 
@@ -44,7 +45,7 @@ Prefer not to build? Download the `.zip` from **Releases** when one is available
 | Section | What's there |
 | --- | --- |
 | Display | Taskbar bar, tray icons, reset position and size |
-| Mascot | Turn the mascot on or off, pick one of 5, preview reactions |
+| Mascot | Turn the mascot and its walks on or off, pick one of 5, preview reactions |
 | Decorations | Automatic by date, off, or a theme you choose |
 | Effects | Animations, the Claude Code activity dot, the limit reset effect |
 | Color levels | 4 presets with a live preview |

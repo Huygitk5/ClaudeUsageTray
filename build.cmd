@@ -24,7 +24,7 @@ if not defined CI_MODE (
 
 rem Nhung cac bo anh linh vat (assets\mascots\*.png) vao file .exe neu co
 set "RES="
-for %%N in (meo husky panda lion penguin) do if exist "assets\mascots\%%N.png" call set "RES=%%RES%% /resource:assets\mascots\%%N.png,%%N.png"
+for %%N in (meo husky panda lion penguin meo-walk husky-walk panda-walk lion-walk penguin-walk) do if exist "assets\mascots\%%N.png" call set "RES=%%RES%% /resource:assets\mascots\%%N.png,%%N.png"
 
 echo Dang build ClaudeUsageTray.exe ...
 "%CSC%" /nologo /codepage:65001 /target:winexe /optimize+ /out:ClaudeUsageTray.exe ^

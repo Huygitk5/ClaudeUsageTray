@@ -76,15 +76,16 @@ namespace ClaudeUsageTray
         // mèo ngủ khi: dữ liệu đang lỗi/mất kết nối, hoặc bạn không chạm chuột/phím 10 phút (trừ khi Claude Code đang chạy)
         bool ShouldSleep(double t)
         {
-            if (Petting(t)) return false;
+            if (Petting(t) || Away) return false;
             if (t < demoSleepUntil) return true;
             if (actOn || (t >= loveStart && t < loveUntil)) return false;
+            if (t < napUntil) return true;   // vừa đi dạo về
             return stale || IdleMinutes() >= IdleSleepMinutes;
         }
 
         bool MascotFast(double t)
         {
-            if (!MascotOn) return false;
+            if (!MascotOn || Away) return false;
             double blinkLen = MascotSprites.Available ? WinkDur : BlinkDur;
             return t - blinkT0 < blinkLen || t - wagT0 < WagDur || t - poseT0 < PopDur || Petting(t)
                 || (t >= loveStart - DrainDur && t < loveUntil);
@@ -206,8 +207,11 @@ namespace ClaudeUsageTray
         // gọi mỗi giây: lên lịch chớp mắt, vẫy đuôi, và chuyển sang ngủ / thức
         void UpdateMascot()
         {
+            if (!MascotOn || !motionOk) AbortWalk();
             if (!MascotOn) { sleeping = false; return; }
             double t = Now;
+            if (Away) { RaiseWalker(); return; }
+            if (WalkSchedule(t)) return;
             if (motionOk && Visible && !sleeping)
             {
                 if (t >= nextBlink) { blinkT0 = t; nextBlink = t + 2.5 + rnd.NextDouble() * 4; Kick(); }
@@ -233,6 +237,7 @@ namespace ClaudeUsageTray
         // bấm vào mèo: lần lượt thả tim → gõ phím → nháy mắt → vẫy đuôi, rồi về lại tư thế theo mốc %
         void PetCat()
         {
+            if (Away) { RecallWalk(); return; }   // bấm vào chỗ trống: gọi về
             int kind = petNext;
             petNext = (petNext + 1) % 4;
             PlayReaction(kind);
@@ -243,7 +248,7 @@ namespace ClaudeUsageTray
         void PlayReaction(int kind)
         {
             double t = Now;
-            demoSleepUntil = -99;
+            demoSleepUntil = napUntil = -99;
             loveUntil = petBusyUntil = petWinkUntil = petWagUntil = -99;   // bấm tiếp thì đổi ngay
             switch (kind)
             {
@@ -259,7 +264,7 @@ namespace ClaudeUsageTray
 
         public void DemoSleep()
         {
-            if (!Visible || !MascotOn) return;
+            if (!Visible || !MascotOn || Away) return;
             demoSleepUntil = Now + 8;
             sleeping = true;
             RenderFrame();

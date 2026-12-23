@@ -184,7 +184,9 @@ namespace ClaudeUsageTray
                 clipPath.Dispose();
 
                 // mèo vẽ sau cùng, không bị cắt theo viền thanh để ló đầu lên trên
-                if (MascotOn)
+                if (sprites) catFeet = new PointF(1 * s + cellW / 2, top + H - 3 * s);
+                if (MascotOn && Away) DrawPawPrints(g, 1 * s + cellW / 2, H / 2f, s, light);
+                else if (MascotOn)
                 {
                     if (sprites) DrawSpriteCat(g, 1 * s, H - 3 * s, cellH, now, p5, p7);
                     else Mascot.Draw(g, 3 * s, -top, catK, PoseAt(now, p5, p7), light);

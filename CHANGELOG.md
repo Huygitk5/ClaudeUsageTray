@@ -1,5 +1,13 @@
 # Nhật ký thay đổi
 
+## 1.21.0
+
+- **Linh vật đi dạo:** lúc rảnh, cứ 4–8 phút linh vật nhảy khỏi thanh, đi dọc mép trên taskbar, dừng nghịch rồi quay về ngủ một lát. Có ảnh dáng đi cho cả 5 con.
+  - Chuột bấm xuyên qua linh vật nên không che thao tác nào. Bấm vào dấu chân trên thanh để gọi về.
+  - Claude Code bắt đầu chạy thì nó tự chạy về làm việc.
+  - Tắt hoặc xem thử ở Cài đặt → Linh vật.
+- **Sửa:** mũ của Chim cánh cụt bị lệch sang trái khi nháy mắt.
+
 ## 1.20.0
 
 - Thêm **tiếng Anh** cho toàn bộ app: Cài đặt → Hệ thống → Ngôn ngữ · Language. Đổi có hiệu lực ngay.

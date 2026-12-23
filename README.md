@@ -55,7 +55,7 @@ Bấm **Cài đặt** trong bảng thông tin, hoặc chuột phải vào thanh/
 | Mục | Nội dung |
 | --- | --- |
 | Hiển thị | Thanh taskbar, icon khay 5 giờ / tuần, đặt lại vị trí và cỡ thanh |
-| Linh vật | Bật/tắt linh vật, chọn 1 trong 5 con, xem thử phản ứng |
+| Linh vật | Bật/tắt linh vật và đi dạo, chọn 1 trong 5 con, xem thử phản ứng |
 | Trang trí | Tự động theo ngày, tắt, hoặc chọn tay chủ đề; hạt rơi quanh thanh |
 | Hiệu ứng | Chuyển động khi số liệu đổi, chấm báo Claude Code đang chạy, hiệu ứng khi giới hạn đặt lại |
 | Mốc màu | 4 bộ mốc có sẵn, thanh xem trước kèm vị trí % hiện tại |
@@ -79,6 +79,9 @@ Có 5 con: Mèo, Husky, Gấu trúc, Sư tử, Chim cánh cụt. Tư thế đổ
 - Linh vật ngủ khi bạn không chạm chuột/phím 10 phút, hoặc khi app mất kết nối.
 - Lúc rảnh, cứ 15–30 giây nó tự làm một hành động: thả tim, gõ phím, nháy mắt hoặc vẫy đuôi.
 - Bấm vào linh vật: nó lần lượt thả tim → gõ phím → nháy mắt → vẫy đuôi.
+- **Đi dạo:** cứ 4–8 phút, hoặc ngay trước khi ngủ vì bạn rời máy, linh vật nhảy lên mép trên taskbar, đi một đoạn, dừng nghịch rồi quay về ngủ một lát.
+  - Bấm vào hai dấu chân trên thanh để gọi nó về. Claude Code bắt đầu chạy hoặc giới hạn vừa đặt lại thì nó tự chạy về.
+  - Không đi khi có app toàn màn hình, khi Windows tắt Animation effects, hoặc khi taskbar không nằm ở cạnh dưới.
 
 ### Trang trí theo mùa và ngày lễ
 
@@ -126,11 +129,12 @@ App thử lần lượt theo thứ tự sau.
 
 ## Đổi ảnh linh vật
 
-Ảnh nằm trong `assets\mascots\`, gồm `meo.png`, `husky.png`, `panda.png`, `lion.png` và `penguin.png`. `build.cmd` nhúng cả 5 ảnh vào `.exe`.
+Ảnh nằm trong `assets\mascots\`, gồm `meo.png`, `husky.png`, `panda.png`, `lion.png` và `penguin.png`. `build.cmd` nhúng các ảnh này và ảnh dáng đi vào `.exe`.
 
 - **Định dạng:** mỗi ảnh là một dải 9 ô ngang, mỗi ô 228 × 180 (tỉ lệ 380 × 300); chân linh vật ở 290/300 chiều cao ô.
 - **Thứ tự ô:** vui, hơi lo, lo lắng, kiệt sức, ôm tim, ngủ, nháy mắt, gõ phím, vẫy đuôi.
 - **Thử ảnh mới không cần build:** để ảnh ở `assets\mascots\` cạnh file `.exe` rồi mở lại app. Ảnh đặt cạnh `.exe` được ưu tiên hơn ảnh đã nhúng.
+- **Dáng đi:** `<tên>-walk.png`, dải 8 ô cùng cỡ, mặt hướng sang phải, một chu kỳ bước. Thiếu ảnh này thì linh vật không đi dạo.
 - Thiếu ảnh thì app tự dùng mèo vẽ bằng code.
 - Vị trí phụ kiện trang trí trên đầu từng con, ở từng tư thế, nằm trong bảng `anchors` ở `src\Decor\Decor.Draw.cs`.
 
@@ -166,7 +170,7 @@ App thử lần lượt theo thứ tự sau.
 │  └─ Decor/
 │     ├─ Decor.cs                chủ đề theo mùa/ngày lễ, âm lịch, hình vẽ
 │     └─ Decor.Draw.cs           vẽ hạt rơi, góc bảng, phụ kiện trên linh vật
-├─ assets/mascots/               5 dải ảnh linh vật, nhúng vào .exe khi build
+├─ assets/mascots/               ảnh linh vật (9 tư thế và dáng đi), nhúng vào .exe khi build
 ├─ .github/workflows/build.yml   build trên GitHub Actions, đăng bản phát hành khi gắn tag
 ├─ build.cmd                     build (và chạy) trên máy; `build.cmd /ci` chỉ build
 ├─ CHANGELOG.md

@@ -176,6 +176,7 @@ namespace ClaudeUsageTray
             UpdateMascot();
             if (!Enabled2 || ShouldHide())
             {
+                AbortWalk();
                 if (Visible) Hide();
                 return;
             }

@@ -125,11 +125,39 @@ namespace ClaudeUsageTray
             { "husky", new Anchor(0.15f, new float[,] { {112f, 18f, 175f, 28f}, {80f, 12f, 140f, 28f}, {75f, 90f, 135f, 80f}, {75f, 92f, 130f, 80f}, {95f, 22f, 160f, 35f}, {55f, 82f, 137f, 82f}, {75f, 38f, 150f, 45f}, {70f, 18f, 150f, 18f}, {55f, 40f, 110f, 28f} }, new float[,] { {0.786f, 0.9667f}, {0.7314f, 0.9667f}, {0.7042f, 0.9667f}, {0.7042f, 0.9667f}, {0.8123f, 0.9611f}, {0.7754f, 0.9667f}, {0.7556f, 0.9667f}, {0.72f, 0.9611f}, {0.68f, 0.9611f} }) },
             { "panda", new Anchor(0.15f, new float[,] { {95f, 45f, 175f, 52f}, {85f, 62f, 150f, 62f}, {65f, 105f, 150f, 102f}, {65f, 108f, 140f, 100f}, {90f, 45f, 170f, 48f}, {52f, 110f, 128f, 96f}, {80f, 62f, 150f, 62f}, {55f, 40f, 160f, 38f}, {60f, 60f, 125f, 45f} }, new float[,] { {0.7877f, 0.9611f}, {0.6993f, 0.9611f}, {0.7458f, 0.9611f}, {0.7458f, 0.9611f}, {0.7651f, 0.9667f}, {0.733f, 0.9611f}, {0.7621f, 0.9667f}, {0.7186f, 0.9611f}, {0.6814f, 0.9667f} }) },
             { "lion", new Anchor(0.05f, new float[,] { {88f, 28f, 168f, 30f}, {85f, 42f, 165f, 45f}, {60f, 82f, 140f, 80f}, {65f, 82f, 145f, 80f}, {75f, 32f, 155f, 28f}, {62f, 84f, 150f, 80f}, {65f, 42f, 145f, 42f}, {65f, 30f, 150f, 28f}, {75f, 45f, 150f, 45f} }, new float[,] { {0.7881f, 0.9611f}, {0.7482f, 0.9611f}, {0.7532f, 0.9667f}, {0.7532f, 0.9667f}, {0.7716f, 0.9667f}, {0.7579f, 0.9667f}, {0.7186f, 0.9667f}, {0.7358f, 0.9611f}, {0.717f, 0.9611f} }) },
-            { "penguin", new Anchor(0.08f, new float[,] { {75f, 50f, 150f, 48f}, {75f, 62f, 145f, 62f}, {60f, 98f, 130f, 92f}, {65f, 98f, 135f, 92f}, {75f, 52f, 150f, 52f}, {62f, 100f, 150f, 94f}, {60f, 68f, 130f, 66f}, {60f, 42f, 145f, 40f}, {80f, 52f, 145f, 48f} }, new float[,] { {0.7574f, 0.9667f}, {0.6953f, 0.9667f}, {0.7304f, 0.9667f}, {0.7304f, 0.9667f}, {0.7186f, 0.9667f}, {0.7295f, 0.9667f}, {0.7074f, 0.9667f}, {0.6818f, 0.9611f}, {0.7225f, 0.9611f} }) },
+            { "penguin", new Anchor(0.08f, new float[,] { {75f, 50f, 150f, 48f}, {75f, 62f, 145f, 62f}, {60f, 98f, 130f, 92f}, {65f, 98f, 135f, 92f}, {75f, 52f, 150f, 52f}, {62f, 100f, 150f, 94f}, {75f, 68f, 147f, 69f}, {60f, 42f, 145f, 40f}, {80f, 52f, 145f, 48f} }, new float[,] { {0.7574f, 0.9667f}, {0.6953f, 0.9667f}, {0.7304f, 0.9667f}, {0.7304f, 0.9667f}, {0.7186f, 0.9667f}, {0.7295f, 0.9667f}, {0.7074f, 0.9667f}, {0.6818f, 0.9611f}, {0.7225f, 0.9611f} }) },
         };
 
+        // chỗ đội mũ trong ảnh dáng đi: lấy theo tư thế nào của bộ 9 ảnh, thu nhỏ và dời bao nhiêu (đơn vị ô 228x180)
+        class WalkHead { public int Pose; public float S, X, Y; public WalkHead(int p, float s, float x, float y) { Pose = p; S = s; X = x; Y = y; } }
+        static readonly Dictionary<string, WalkHead> walkHeads = new Dictionary<string, WalkHead>
+        {
+            { "meo", new WalkHead(0, 0.80f, 32.8f, 9.8f) }, { "husky", new WalkHead(0, 0.82f, 33.4f, 13.7f) }, { "panda", new WalkHead(0, 0.762f, 40f, 10.1f) },
+            { "lion", new WalkHead(0, 0.80f, 41.2f, 12.2f) }, { "penguin", new WalkHead(0, 0.96f, 14f, 2f) },
+        };
+
+        // phụ kiện đội đầu khi linh vật đang đi (đồ cầm tay để lại ở nhà)
+        public static void DrawOnWalker(Graphics g, DecoTheme t, int frame, float ox, float oy, float w, float h)
+        {
+            WalkHead wh;
+            if (t == null || !walkHeads.TryGetValue(MascotSprites.Current, out wh)) return;
+            float k = w / 228f;
+            double ph = 2 * Math.PI * frame / MascotSprites.WalkCount;
+            var st = g.Save();
+            if (MascotSprites.Current == "penguin")
+            {
+                // chim cánh cụt lắc cả người quanh chân
+                g.TranslateTransform(ox + 114 * k, oy + 168 * k);
+                g.RotateTransform((float)(6.5 * Math.Sin(ph)));
+                g.TranslateTransform(-ox - 114 * k, -oy - 168 * k);
+            }
+            float bob = (float)(-2.6 * Math.Abs(Math.Sin(ph - 0.377)));
+            DrawOnMascot(g, t, wh.Pose, ox + wh.X * k, oy + (wh.Y + bob) * k, w * wh.S, h * wh.S, false);
+            g.Restore(st);
+        }
+
         // vẽ phụ kiện lên linh vật: (ox, oy) là góc trên-trái ô ảnh, w x h là cỡ ô đang vẽ
-        public static void DrawOnMascot(Graphics g, DecoTheme t, int pose, float ox, float oy, float w, float h)
+        public static void DrawOnMascot(Graphics g, DecoTheme t, int pose, float ox, float oy, float w, float h, bool side = true)
         {
             if (t == null) return;
             Anchor an;
@@ -153,7 +181,7 @@ namespace ClaudeUsageTray
                 DrawShapes(g, t.Acc);
                 g.Restore(st);
             }
-            if (t.Side.Count > 0)
+            if (side && t.Side.Count > 0)
             {
                 float k = h * 0.33f / 84f;
                 float bx = ox + an.Side[pose, 0] * w, by = oy + an.Side[pose, 1] * h;

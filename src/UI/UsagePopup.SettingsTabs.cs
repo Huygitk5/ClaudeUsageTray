@@ -40,6 +40,7 @@ namespace ClaudeUsageTray
             float s = k.S;
             var g = k.G;
             y = SToggle(k, x, y, w, L.T("Hiện linh vật trước vòng 5 giờ"), cfg.ShowMascot, "t_pet", () => Host.ToggleMascot());
+            y = SToggle(k, x, y, w, L.T("Thỉnh thoảng đi dạo trên taskbar"), cfg.MascotWalk, "t_walk", () => Host.ToggleWalk());
             y += 6 * s;
             int n = MascotSprites.Kinds.Length;
             float gap = 6 * s, tw = (w - gap * (n - 1)) / n, th = tw + 22 * s;
@@ -65,14 +66,15 @@ namespace ClaudeUsageTray
                     g.DrawString(L.T(PetShort[i]), k.FTiny, b, r.X + (r.Width - tsz.Width) / 2f, r.Bottom - 17 * s, k.Sf);
                 if (has) AddHit(r, hid, () => Do(() => Host.ChooseMascot(kind)));
             }
-            y += th + 16 * s;
+            y += th + 12 * s;
             y = SLabel(k, x, y, L.T("Xem thử"));
-            float bw = (w - 16 * s) / 3, bh = 34 * s;
+            float bw = (w - 18 * s) / 4, bh = 32 * s;
             SBtn(k, new RectangleF(x, y, bw, bh), L.T("Đang chạy"), null, "d_busy", () => Do(() => Host.Demo("busy")), null);
-            SBtn(k, new RectangleF(x + bw + 8 * s, y, bw, bh), L.T("Ngủ"), null, "d_sleep", () => Do(() => Host.Demo("sleep")), null);
-            SBtn(k, new RectangleF(x + 2 * (bw + 8 * s), y, bw, bh), L.T("Đặt lại"), null, "d_reset", () => Do(() => Host.Demo("reset")), null);
-            y += bh + 12 * s;
-            SHint(k, x, y, w, L.T("Bấm vào linh vật trên thanh hoặc trong bảng thông tin để nó phản ứng."));
+            SBtn(k, new RectangleF(x + bw + 6 * s, y, bw, bh), L.T("Ngủ"), null, "d_sleep", () => Do(() => Host.Demo("sleep")), null);
+            SBtn(k, new RectangleF(x + 2 * (bw + 6 * s), y, bw, bh), L.T("Đặt lại"), null, "d_reset", () => Do(() => Host.Demo("reset")), null);
+            SBtn(k, new RectangleF(x + 3 * (bw + 6 * s), y, bw, bh), L.T("Đi dạo"), null, "d_walk", () => Do(() => Host.Demo("walk")), null);
+            y += bh + 8 * s;
+            SHint(k, x, y, w, L.T("Bấm vào linh vật để nó phản ứng."));
         }
 
         void DrawTabDecor(Sx k, float x, float y, float w)

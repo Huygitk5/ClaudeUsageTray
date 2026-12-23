@@ -42,6 +42,7 @@ namespace ClaudeUsageTray
         public bool ResetEffect { get; set; }          // hiệu ứng khi giới hạn đặt lại
         public bool ShowMascot { get; set; }           // linh vật trước vòng 5 giờ
         public string MascotKind { get; set; }         // meo | husky | panda | lion | penguin
+        public bool MascotWalk { get; set; }           // linh vật thỉnh thoảng đi dạo dọc taskbar
         public string DecorMode { get; set; }          // auto | off | tên một chủ đề (spring, tet, noel…)
         public bool DecorPill { get; set; }            // hạt rơi quanh thanh taskbar
 
@@ -72,7 +73,8 @@ namespace ClaudeUsageTray
             DecorMode = "auto";
             DecorPill = true;
             Lang = "auto";
-            ConfigVersion = 10;
+            MascotWalk = true;
+            ConfigVersion = 11;
         }
 
         static string Dir
@@ -109,6 +111,7 @@ namespace ClaudeUsageTray
                         if (c.ConfigVersion < 9) { c.DecorMode = "auto"; c.DecorPill = true; c.ConfigVersion = 9; }
                         if (string.IsNullOrEmpty(c.DecorMode)) c.DecorMode = "auto";
                         if (c.ConfigVersion < 10) { c.Lang = "vi"; c.ConfigVersion = 10; } // người dùng cũ: giữ tiếng Việt
+                        if (c.ConfigVersion < 11) { c.MascotWalk = true; c.ConfigVersion = 11; }
                         if (Array.IndexOf(L.Modes, c.Lang) < 0) c.Lang = "auto";
                         if (c.PillScale < 0.6 || c.PillScale > 1.0) c.PillScale = 1.0;
                         if (c.RefreshMinutes < 5) c.RefreshMinutes = 5;
