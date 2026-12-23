@@ -1,5 +1,12 @@
 # Nhật ký thay đổi
 
+## 1.19.0
+
+- Bảng thông tin (bấm chuột trái) có thêm hai thẻ nhiệt độ **CPU** và **GPU**, kèm đường biểu đồ. Không hiện trên thanh taskbar.
+- CPU đọc qua driver ASUS (máy khác: vùng nhiệt của Windows), GPU đọc qua trình điều khiển GPU. Không cần quyền admin, chỉ đọc khi bảng đang mở.
+- Bấm vào thẻ nhiệt độ để mở rộng: biểu đồ lớn tối đa 5 phút, kèm mức thấp nhất và cao nhất.
+- Bảng mở mượt hơn: trượt lên từ phía taskbar trong khoảng 0,3 giây, các con số đếm lên tới giá trị hiện tại.
+
 ## 1.18.0
 
 - **Bảng cài đặt mới** thay cho menu chuột phải cũ.

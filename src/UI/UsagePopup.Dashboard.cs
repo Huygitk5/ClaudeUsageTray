@@ -26,6 +26,8 @@ namespace ClaudeUsageTray
         {
             if (settingsMode) return DrawSettings();
             hits.Clear();
+            drawCount = CountK();
+            drawExpand = ExpandK();
             bool light = Palette.LightTaskbar();
             float s = scale;
             bool sprites = MascotSprites.Available && cfg.ShowMascot;
@@ -69,7 +71,8 @@ namespace ClaudeUsageTray
                 float headH = 52 * s;
                 float rightH = headH + rowH * 2 + (others.Count > 0 ? 6 * s + others.Count * 30 * s : 0);
                 float topH = Math.Max(rightH, sprites ? 200 * s : 0);
-                float H = pad + topH;
+                float tempH = TempHeight();   // hai thẻ nhiệt độ CPU, GPU
+                float H = pad + topH + 10 * s + tempH;
                 if (error != null) H += 10 * s + errH;
                 if (note != null) H += 10 * s + noteH;
                 H += 14 * s + 1 + 12 * s + 36 * s + pad;
@@ -118,15 +121,20 @@ namespace ClaudeUsageTray
                         {
                             Color lc = Palette.Level(true, w.Percent, cfg, light, stale);
                             string name = PrettyName(w.Key);
-                            string pctText = w.Percent.HasValue ? Math.Round(w.Percent.Value) + "%" : "—";
+                            string pctText = w.Percent.HasValue ? Math.Round(Counted(w.Percent).Value) + "%" : "—";
                             using (var b = new SolidBrush(muted)) g.DrawString(name, fSmall, b, x0, y, sf);
                             var psz = g.MeasureString(pctText, fSmall, 1000, sf);
                             using (var b = new SolidBrush(fg)) g.DrawString(pctText, fSmall, b, x0 + rw - psz.Width, y, sf);
-                            DrawBar(g, new RectangleF(x0, y + 18 * s, rw, 4 * s), w.Percent, lc, light);
+                            DrawBar(g, new RectangleF(x0, y + 18 * s, rw, 4 * s), Counted(w.Percent), lc, light);
                             y += 30 * s;
                         }
                     }
                     y = pad + topH;
+
+                    // ---- nhiệt độ CPU, GPU
+                    y += 10 * s;
+                    DrawTempCards(g, pad, y, W - 2 * pad, light, fg, muted, fSmall, fBig, sf);
+                    y += tempH;
 
                     // ---- lỗi
                     if (error != null)
@@ -208,6 +216,7 @@ namespace ClaudeUsageTray
             double? pct = win == null ? null : win.Percent;
             Color lc = Palette.Level(isWeek, pct, cfg, light, stale);
             int lvl = Palette.LevelOf(pct, cfg);
+            pct = Counted(pct); // màu theo số thật, số hiện ra đếm dần lúc mở bảng
 
             float D = 28 * s;
             Layered.DrawRing(g, x, y + D / 2, D, pct, lc, isWeek, light, s);

@@ -58,8 +58,8 @@ namespace ClaudeUsageTray
                 bool busy = CatBusy != null && CatBusy(), sleepy = catStale || (CatSleeping != null && CatSleeping());
                 if (t >= reactUntil && !busy && !sleepy && motion) React(rnd.Next(4));
             }
-            PushFrame();
-            if (!hasCat && Decor.Current(cfg) == null && t - fadeT0 > 0.25) anim.Stop();   // bảng cài đặt không cần chạy khung hình
+            NextFrame();
+            if (!hasCat && Decor.Current(cfg) == null && t - fadeT0 > 0.25 && t - openT0 > OpenDur && !Live() && !wasLive) anim.Stop();   // bảng cài đặt không cần chạy khung hình
         }
 
         void React(int kind)
@@ -101,8 +101,8 @@ namespace ClaudeUsageTray
                     }
                 float fa = FadeAlpha();
                 if (fa < 0.999f)
-                    using (var f2 = Faded(frame, fa)) Layered.Push(Handle, Location, f2);
-                else Layered.Push(Handle, Location, frame);
+                    using (var f2 = Faded(frame, fa)) PushAt(f2);
+                else PushAt(frame);
             }
         }
 

@@ -92,19 +92,20 @@ namespace ClaudeUsageTray
         }
 
         // đặt cửa sổ theo thanh/icon: căn giữa ngang, mép dưới (hoặc trên) cố định khi đổi chiều cao
-        void Place()
+        void Place(Size size)
         {
             if (!hasAnchor) return;
             var scr = Screen.FromRectangle(anchorRect);
             var wa = scr.WorkingArea;
             int gap = (int)(10 * scale);
-            int x = anchorRect.Left + (anchorRect.Width - Width) / 2;
-            x = Math.Max(wa.Left + gap, Math.Min(x, wa.Right - Width - gap));
+            int x = anchorRect.Left + (anchorRect.Width - size.Width) / 2;
+            x = Math.Max(wa.Left + gap, Math.Min(x, wa.Right - size.Width - gap));
             int y;
             bool bottomHalf = anchorRect.Top > scr.Bounds.Top + scr.Bounds.Height / 2;
-            if (bottomHalf) y = Math.Min(anchorRect.Top, wa.Bottom) - Height - gap;
+            if (bottomHalf) y = Math.Min(anchorRect.Top, wa.Bottom) - size.Height - gap;
             else y = Math.Max(anchorRect.Bottom, wa.Top) + gap;
-            Location = new Point(x, y);
+            homePos = new Point(x, y);
+            slideDir = bottomHalf ? 1 : -1;
         }
 
         // nền bảng: tối/sáng trong suốt, ngả màu theo mốc (trái: 5 giờ, phải: tuần), viền chuyển màu, quầng trang trí

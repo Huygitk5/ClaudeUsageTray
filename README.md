@@ -38,6 +38,11 @@ Nếu không muốn tự build, lấy file `.zip` ở mục **Releases** (do Git
 ### Bảng thông tin
 
 - Linh vật đứng bên trái và chuyển động như ngoài thanh. Bên phải là phiên 5 giờ và tuần, với thanh tiến độ, giờ đặt lại và thời gian còn lại.
+- Hai thẻ **CPU** và **GPU** hiện nhiệt độ kèm đường biểu đồ khoảng 1 phút gần nhất, cập nhật 2 giây/lần khi bảng đang mở. Thẻ chuyển cam từ 85°C, đỏ từ 95°C.
+  - CPU: trên laptop ASUS đọc qua driver ATKACPI (chỉ đọc, không đổi thiết lập). Máy khác dùng vùng nhiệt chung của Windows và thẻ ghi là **Máy**.
+  - GPU: lấy từ trình điều khiển GPU qua Windows (như Task Manager).
+  - Không đọc được thì hiện "—".
+  - **Bấm vào thẻ** để mở rộng: biểu đồ lớn tối đa 5 phút gần nhất, mức thấp nhất và cao nhất. Bấm lại để thu gọn, bấm thẻ kia để đổi.
 - Các nút: Làm mới, Trang Usage, Cài đặt.
 - Phím tắt: Esc để đóng, F5 để làm mới. Bấm ra ngoài bảng cũng đóng.
 
@@ -92,6 +97,7 @@ Có 5 con: Mèo, Husky, Gấu trúc, Sư tử, Chim cánh cụt. Tư thế đổ
 - **Chấm báo Claude Code đang chạy:** chấm cam ở góc vòng 5 giờ. App chỉ nghe Windows báo file log trong `%USERPROFILE%\.claude\projects` vừa được ghi, không đọc nội dung, không gọi mạng. Chỉ nhận ra Claude Code, không nhận ra claude.ai hay app Claude.
 - **Giới hạn đặt lại:** vòng "xả" về 0 rồi bùng sáng.
 - Nếu Windows tắt *Settings → Accessibility → Visual effects → Animation effects*, app tự bỏ chuyển động.
+- **Mở bảng thông tin:** trượt lên từ phía taskbar trong khoảng 0,3 giây, các con số đếm lên.
 - App chỉ vẽ khung hình khi đang có hiệu ứng, nên gần như không tốn CPU lúc bình thường.
 
 ## Nguồn dữ liệu
@@ -141,7 +147,10 @@ App thử lần lượt theo thứ tự sau.
 │  ├─ Data/
 │  │  ├─ UsageClient.cs          gọi API (Claude Code / claude.ai), làm mới token
 │  │  ├─ UsageModels.cs          kiểu dữ liệu: số liệu, lỗi HTTP, bộ nhớ đệm
-│  │  └─ ActivityWatcher.cs      nhận biết Claude Code đang chạy
+│  │  ├─ ActivityWatcher.cs      nhận biết Claude Code đang chạy
+│  │  ├─ ThermalSensor.cs        đọc nhiệt độ máy từ Windows
+│  │  ├─ AsusSensor.cs           đọc nhiệt độ CPU/GPU trên laptop ASUS
+│  │  └─ GpuSensor.cs            đọc nhiệt độ GPU từ Windows
 │  ├─ UI/
 │  │  ├─ PillWindow*.cs          thanh trên taskbar (khung, vẽ, hiệu ứng, linh vật)
 │  │  ├─ UsagePopup*.cs          bảng thông tin và bảng cài đặt

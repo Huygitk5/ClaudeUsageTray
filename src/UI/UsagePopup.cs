@@ -75,17 +75,24 @@ namespace ClaudeUsageTray
             hoverId = null;
             settingsMode = settings;
             if (!IsHandleCreated) CreateHandle();
-            using (var bmp = Draw()) Size = bmp.Size;
-
             anchorRect = anchor; // căn giữa theo thanh/icon
             hasAnchor = true;
-            Place();
 
-            Show();
+            // vẽ khung hình đầu (còn trong suốt) trước khi hiện cửa sổ, để không lóe hình cũ
+            motion = PillWindow.MotionAllowed();
+            openT0 = double.MaxValue;
             RenderNow();
+            Show();
             StartAnim();
+            StartTemp();
             Activate();
             Layered.SetForegroundWindow(Handle);
+
+            // bắt đầu trượt sau khi cửa sổ đã sẵn sàng, để không mất những khung hình đầu
+            openT0 = Now;
+            wasLive = true;
+            EnsureAnim();
+            NextFrame();
         }
 
         public void HidePopup()
@@ -94,6 +101,7 @@ namespace ClaudeUsageTray
             HiddenAt = DateTime.Now;
             HiddenInSettings = settingsMode;
             anim.Stop();
+            StopTemp();
             Hide();
         }
 
@@ -119,7 +127,7 @@ namespace ClaudeUsageTray
             var bmp = Draw();
             if (baseBmp != null) baseBmp.Dispose();
             baseBmp = bmp;
-            if (Size != bmp.Size) { Size = bmp.Size; Place(); }
+            Place(bmp.Size);
             PushFrame();
         }
 

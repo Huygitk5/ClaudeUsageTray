@@ -36,7 +36,7 @@ namespace ClaudeUsageTray
         [StructLayout(LayoutKind.Sequential)] struct SZ { public int W, H; }
         [StructLayout(LayoutKind.Sequential, Pack = 1)] struct BLEND { public byte BlendOp, BlendFlags, SourceConstantAlpha, AlphaFormat; }
 
-        public static void Push(IntPtr handle, Point pos, Bitmap bmp)
+        public static void Push(IntPtr handle, Point pos, Bitmap bmp, byte alpha = 255)
         {
             IntPtr screenDc = GetDC(IntPtr.Zero);
             IntPtr memDc = CreateCompatibleDC(screenDc);
@@ -48,7 +48,7 @@ namespace ClaudeUsageTray
                 var size = new SZ(); size.W = bmp.Width; size.H = bmp.Height;
                 var src = new PT();
                 var dst = new PT(); dst.X = pos.X; dst.Y = pos.Y;
-                var blend = new BLEND(); blend.SourceConstantAlpha = 255; blend.AlphaFormat = 1;
+                var blend = new BLEND(); blend.SourceConstantAlpha = alpha; blend.AlphaFormat = 1;
                 UpdateLayeredWindow(handle, screenDc, ref dst, ref size, memDc, ref src, 0, ref blend, 2);
             }
             finally

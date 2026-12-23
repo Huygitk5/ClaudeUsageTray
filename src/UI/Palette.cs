@@ -60,6 +60,16 @@ namespace ClaudeUsageTray
             }
         }
 
+        // màu thẻ nhiệt độ (°C): CPU xanh dương, GPU xanh lá; nóng thì cam rồi đỏ
+        public static Color Temp(bool gpu, double? c, bool light)
+        {
+            if (!c.HasValue) return light ? Hex(0x8A8A8A) : Hex(0x8F96A3);
+            if (c.Value >= 95) return light ? Hex(0xD93030) : Hex(0xFF5A5A);
+            if (c.Value >= 85) return light ? Hex(0xDD6418) : Hex(0xFF8A3D);
+            if (gpu) return light ? Hex(0x1E9E4A) : Hex(0x5FE08A);
+            return light ? Hex(0x2F6FE0) : Hex(0x5B8CFF);
+        }
+
         public static Color Text(bool light) { return light ? Hex(0x1A1A1A) : Hex(0xF2F2F2); }
     }
 }
