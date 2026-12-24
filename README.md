@@ -40,11 +40,10 @@ Nếu không muốn tự build, lấy file `.zip` ở mục **Releases** (do Git
 ### Bảng thông tin
 
 - Linh vật đứng bên trái và chuyển động như ngoài thanh. Bên phải là phiên 5 giờ và tuần, với thanh tiến độ, giờ đặt lại và thời gian còn lại.
-- Hai thẻ **CPU** và **GPU** hiện nhiệt độ kèm đường biểu đồ khoảng 1 phút gần nhất, cập nhật 2 giây/lần khi bảng đang mở. Thẻ chuyển cam từ 85°C, đỏ từ 95°C.
+- Hai thẻ **CPU** và **GPU** hiện nhiệt độ kèm vòng đo (đầy vòng = 100°C) và trạng thái, cập nhật 2 giây/lần khi bảng đang mở. Thẻ chuyển cam từ 85°C, đỏ từ 95°C.
   - CPU: trên laptop ASUS đọc qua driver ATKACPI (chỉ đọc, không đổi thiết lập). Máy khác dùng vùng nhiệt chung của Windows và thẻ ghi là **Máy**.
   - GPU: lấy từ trình điều khiển GPU qua Windows (như Task Manager).
   - Không đọc được thì hiện "—".
-  - **Bấm vào thẻ** để mở rộng: biểu đồ lớn tối đa 5 phút gần nhất, mức thấp nhất và cao nhất. Bấm lại để thu gọn, bấm thẻ kia để đổi.
 - Các nút: Làm mới, Trang Usage, Cài đặt.
 - Phím tắt: Esc để đóng, F5 để làm mới. Bấm ra ngoài bảng cũng đóng.
 

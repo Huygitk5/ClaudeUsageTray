@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 1.21.1
+
+- Thẻ nhiệt độ CPU, GPU gọn hơn: bỏ biểu đồ và phần bấm để mở rộng. Thay vào đó là vòng đo quanh icon, trạng thái (Mát, Bình thường, Nóng, Quá nóng) và số °C lớn hơn.
+
 ## 1.21.0
 
 - **Linh vật đi dạo:** lúc rảnh, cứ 4–8 phút linh vật nhảy khỏi thanh, đi dọc mép trên taskbar, dừng nghịch rồi quay về ngủ một lát. Có ảnh dáng đi cho cả 5 con.

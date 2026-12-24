@@ -27,7 +27,6 @@ namespace ClaudeUsageTray
             if (settingsMode) return DrawSettings();
             hits.Clear();
             drawCount = CountK();
-            drawExpand = ExpandK();
             bool light = Palette.LightTaskbar();
             float s = scale;
             bool sprites = MascotSprites.Available && cfg.ShowMascot;
@@ -71,7 +70,7 @@ namespace ClaudeUsageTray
                 float headH = 52 * s;
                 float rightH = headH + rowH * 2 + (others.Count > 0 ? 6 * s + others.Count * 30 * s : 0);
                 float topH = Math.Max(rightH, sprites ? 200 * s : 0);
-                float tempH = TempHeight();   // hai thẻ nhiệt độ CPU, GPU
+                float tempH = 62 * s;   // hai thẻ nhiệt độ CPU, GPU
                 float H = pad + topH + 10 * s + tempH;
                 if (error != null) H += 10 * s + errH;
                 if (note != null) H += 10 * s + noteH;
@@ -133,7 +132,7 @@ namespace ClaudeUsageTray
 
                     // ---- nhiệt độ CPU, GPU
                     y += 10 * s;
-                    DrawTempCards(g, pad, y, W - 2 * pad, light, fg, muted, fSmall, fBig, sf);
+                    DrawTempCards(g, pad, y, W - 2 * pad, tempH, light, fg, muted, fSmall, fBig, sf);
                     y += tempH;
 
                     // ---- lỗi

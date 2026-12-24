@@ -20,18 +20,16 @@ using Microsoft.Win32;
 namespace ClaudeUsageTray
 {
     // ------------------------------------------------------------------ chuyển động của bảng (bản 1.19)
-    // Mở bảng: trượt lên 0,32 giây (hiện rõ ngay trong 0,09 giây đầu để thấy được đoạn trượt), rồi các con số đếm lên. Bấm thẻ nhiệt độ: thẻ mở rộng.
+    // Mở bảng: trượt lên 0,32 giây (hiện rõ ngay trong 0,09 giây đầu để thấy được đoạn trượt), rồi các con số đếm lên.
     // Windows tắt "Animation effects" (motion = false) thì mọi thứ hiện ngay.
     partial class UsagePopup
     {
-        const double OpenDur = 0.32, FadeDur = 0.09, SlidePx = 60, CountDur = 0.45, ExpandDur = 0.2;
+        const double OpenDur = 0.32, FadeDur = 0.09, SlidePx = 60, CountDur = 0.45;
 
         double openT0 = -99;
         Point homePos;               // vị trí thật của bảng, chưa cộng độ lệch lúc trượt
         int slideDir = 1;            // 1: trượt từ dưới lên, -1: từ trên xuống (taskbar ở cạnh trên)
-        int expandCard = -1;         // thẻ đang mở rộng: 0 CPU, 1 GPU, -1 không
-        double expandT0 = -99, expandFrom, expandTo;
-        double drawCount = 1, drawExpand; // tiến độ dùng cho lần vẽ hiện tại
+        double drawCount = 1;        // tiến độ dùng cho lần vẽ hiện tại
         bool wasLive;
 
         static double Ease(double p)
@@ -44,13 +42,11 @@ namespace ClaudeUsageTray
 
         double CountK() { return motion ? Ease((Now - openT0 - OpenDur * 0.8) / CountDur) : 1; }
 
-        double ExpandK() { return motion ? expandFrom + (expandTo - expandFrom) * Ease((Now - expandT0) / ExpandDur) : expandTo; }
-
         // phần tĩnh của bảng có đang thay đổi theo từng khung hình không
         bool Live()
         {
             if (!motion || settingsMode) return false;
-            return Now - openT0 < OpenDur + CountDur || Now - expandT0 < ExpandDur;
+            return Now - openT0 < OpenDur + CountDur;
         }
 
         double? Counted(double? v) { return v.HasValue ? (double?)(v.Value * drawCount) : null; }
@@ -71,19 +67,6 @@ namespace ClaudeUsageTray
         {
             if (!animHooked) { anim.Interval = 33; anim.Tick += delegate { OnAnim(); }; animHooked = true; }
             anim.Start();
-        }
-
-        void ToggleCard(int card)
-        {
-            double k = ExpandK();
-            if (expandTo > 0 && expandCard != card) { expandCard = card; RenderNow(); return; } // đang mở thẻ kia: đổi sang thẻ này
-            expandFrom = k;
-            expandTo = expandTo > 0 ? 0 : 1;
-            expandCard = card;
-            expandT0 = Now;
-            wasLive = true;
-            EnsureAnim();
-            RenderNow();
         }
 
         // đẩy hình ra màn hình: vị trí, cỡ và nội dung đổi cùng một lúc nên không bị giật

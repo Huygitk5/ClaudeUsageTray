@@ -87,13 +87,12 @@ namespace ClaudeUsageTray
             "{0} phút", "{0} min",
             "Claude Code (đã tự làm mới token)", "Claude Code (token refreshed automatically)",
             // ---- nhiệt độ
+            "Mát", "Cool",
+            "Bình thường", "Normal",
+            "Nóng", "Hot",
+            "Quá nóng", "Too hot",
+            "Không có số liệu", "No reading",
             "Máy", "System",
-            "Chưa đọc được nhiệt độ", "No temperature reading available",
-            "Thấp nhất", "Lowest",
-            "Cao nhất", "Highest",
-            "vừa bắt đầu đo", "just started",
-            "{0} giây qua", "last {0} sec",
-            "{0} phút qua", "last {0} min",
             // ---- ghi chú, thông báo
             "Đang tạm hoãn tới {0} để Anthropic không chặn thêm", "Paused until {0} so Anthropic doesn't extend the limit",
             "Vừa cập nhật xong — thử lại sau khoảng 1 phút", "Just updated — try again in about a minute",

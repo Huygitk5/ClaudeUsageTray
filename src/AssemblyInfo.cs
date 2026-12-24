@@ -4,5 +4,5 @@ using System.Reflection;
 
 [assembly: AssemblyTitle("Claude Usage Tray")]
 [assembly: AssemblyProduct("Claude Usage Tray")]
-[assembly: AssemblyVersion("1.21.0.0")]
-[assembly: AssemblyFileVersion("1.21.0.0")]
+[assembly: AssemblyVersion("1.21.1.0")]
+[assembly: AssemblyFileVersion("1.21.1.0")]

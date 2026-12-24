@@ -35,7 +35,7 @@ Prefer not to build? Download the `.zip` from **Releases** when one is available
 **Popup**
 
 - Shows both limits, when they reset, and the time left. Press F5 to refresh and Esc to close.
-- **CPU** and **GPU** cards show temperatures with a live graph while the popup is open. Click a card for a larger graph of up to 5 minutes, with the lowest and highest values.
+- **CPU** and **GPU** cards show temperatures, updated every 2 seconds while the popup is open.
   - CPU: read through the ASUS ATKACPI driver on ASUS laptops (read-only). Other PCs use the general Windows thermal zone, and the card is labeled **System**.
   - GPU: read from the GPU driver through Windows.
   - If no reading is available, the card shows "—".
